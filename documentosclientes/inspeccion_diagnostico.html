@@ -124,28 +124,34 @@
     <div class="hoja-impresion" id="documento-inspeccion">
 
         <!-- ENCABEZADO -->
-        <table style="width: 100%; border: none; margin-bottom: 8px;">
+        <table style="width: 100%; border: none; margin-bottom: 8px; border-collapse: collapse;">
             <tr>
-                <td style="width: 22%; border: none; vertical-align: top; text-align: left;">
-                    <img src="../img/logo-SOS-Plagas.webp" alt="Logo SOS" style="max-width: 130px; height: auto;">
-                    <div style="font-size: 0.58rem; color: #1a5276; font-weight: bold; margin-top: 2px;">
+                <td style="width: 25%; border: none; vertical-align: top; text-align: left;">
+                    <img src="../img/logo-SOS-Plagas.webp" alt="Logo SOS" style="max-width: 135px; height: auto;">
+                    <div style="font-size: 0.60rem; color: #0056b3; font-weight: bold; margin-top: 2px;">
                         www.sosservicios.com.mx
                     </div>
                 </td>
-                <td style="width: 48%; border: none; vertical-align: middle; text-align: center;">
-                    <h5 class="fw-bold m-0" style="font-size: 0.95rem; letter-spacing: 0.3px;">
+                <td style="width: 45%; border: none; vertical-align: top; text-align: center;">
+                    <div class="fw-bold" style="font-size: 0.95rem; line-height: 1.1;">S.O.S. SERVICIOS</div>
+                    <div style="font-size: 0.65rem; line-height: 1.2;">Av. Pradera # 2716, Col. Parques del Sur</div>
+                    <div style="font-size: 0.65rem; line-height: 1.2;">León, Gto. México &nbsp; C.P. 37536</div>
+                    <div style="font-size: 0.65rem; line-height: 1.2;">Tel. +52 477 273 19 07 / +52 477 363 95 30</div>
+                    <div style="font-size: 0.65rem; line-height: 1.2;">No° Licencia Sanitaria 07-11A173</div>
+                    <div style="font-size: 0.65rem; line-height: 1.2;">info@sosservicios.com.mx</div>
+                    <div style="background-color: #d9d9d9; border: 1px solid #000; font-weight: bold; font-size: 0.72rem; padding: 2px 4px; margin-top: 4px;">
                         INSPECCIÓN Y DIAGNÓSTICO DE PRESUPUESTO
-                    </h5>
-                    <div class="fw-bold text-danger mt-1" style="font-size: 0.85rem;" id="rep-subfolio">
-                        IYDP.- 000
                     </div>
                 </td>
-                <td style="width: 30%; border: none; vertical-align: top; text-align: right; font-size: 0.58rem; line-height: 1.25;">
-                    <strong style="font-size: 0.65rem;">SOS MANEJO INTEGRAL DE PLAGAS</strong><br>
-                    LIC. SANITARIA DE LA S.S.A. 07-11A173<br>
-                    Av. Pradera No. 2716 Col. Parques del Sur<br>
-                    León, Gto, México.<br>
-                    Tel. +52 477 363 95 30 / +52 477 502 09 44
+                <td style="width: 30%; border: none; vertical-align: top; padding-left: 16px;">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-bold" style="font-size: 0.85rem;">FOLIO:</span>
+                        <span class="fw-bold text-danger" style="font-size: 0.90rem;" id="rep-subfolio">IYDP.- 000</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-size: 0.75rem;"><strong>fecha:</strong></span>
+                        <span style="font-size: 0.75rem; font-weight: 500;" id="info-fecha-header">--/--/----</span>
+                    </div>
                 </td>
             </tr>
         </table>
@@ -382,7 +388,10 @@
 
                 // Fecha y Horas
                 const fServ = o.fecha_servicio ? new Date(o.fecha_servicio) : new Date();
-                document.getElementById('info-fecha').innerText = fServ.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const fechaFmtStr = fServ.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                document.getElementById('info-fecha').innerText = fechaFmtStr;
+                const elFechaHeader = document.getElementById('info-fecha-header');
+                if (elFechaHeader) elFechaHeader.innerText = fechaFmtStr;
                 
                 const formatH = (hStr) => {
                     if (!hStr) return '--:--';
