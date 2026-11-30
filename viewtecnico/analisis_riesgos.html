@@ -51,6 +51,19 @@
             border-radius: 14px;
             cursor: pointer;
         }
+
+        .grupo-si-no .btn {
+            color: #495057;
+            border-color: #ced4da;
+            background-color: #ffffff;
+        }
+
+        .grupo-si-no .btn-check:checked + .btn {
+            background-color: #0b5394 !important;
+            border-color: #0b5394 !important;
+            color: #ffffff !important;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -178,7 +191,7 @@
             document.getElementById('txt-inspector').innerText = `Inspector: ${nombreTec}`;
 
             await cargarDatosOrden(folio);
-            agregarAreaRiesgo('ÁREA DE PRODUCCIÓN');
+            agregarAreaRiesgo();
         });
 
         async function cargarDatosOrden(id) {
@@ -241,30 +254,30 @@
                 <!-- Nombre del Área -->
                 <div class="mb-2">
                     <label class="form-label small fw-bold text-secondary mb-1">Área / Zona Evaluada *</label>
-                    <input type="text" class="form-control form-control-sm fw-bold ar-nombre" value="${nombrePorDefecto}" placeholder="Ej. ALMACÉN DE MATERIA PRIMA" required>
+                    <input type="text" class="form-control form-control-sm fw-bold ar-nombre" value="${nombrePorDefecto}" placeholder="Ej. ÁREA DE PRODUCCIÓN" required>
                 </div>
 
                 <!-- Infestación Activa y Condiciones de Higiene -->
                 <div class="row g-2 mb-2">
                     <div class="col-6">
                         <label class="form-label small fw-bold text-secondary mb-1 d-block">Infestación Activa *</label>
-                        <div class="btn-group btn-group-sm w-100" role="group">
+                        <div class="btn-group btn-group-sm w-100 grupo-si-no" role="group">
                             <input type="radio" class="btn-check ar-inf-si" name="inf_${idx}" id="inf_si_${idx}" value="SI">
-                            <label class="btn btn-outline-danger fw-bold" for="inf_si_${idx}">SI</label>
+                            <label class="btn fw-bold" for="inf_si_${idx}">SI</label>
 
                             <input type="radio" class="btn-check ar-inf-no" name="inf_${idx}" id="inf_no_${idx}" value="NO" checked>
-                            <label class="btn btn-outline-success fw-bold" for="inf_no_${idx}">NO</label>
+                            <label class="btn fw-bold" for="inf_no_${idx}">NO</label>
                         </div>
                     </div>
 
                     <div class="col-6">
                         <label class="form-label small fw-bold text-secondary mb-1 d-block">Higiene Satisfactoria *</label>
-                        <div class="btn-group btn-group-sm w-100" role="group">
+                        <div class="btn-group btn-group-sm w-100 grupo-si-no" role="group">
                             <input type="radio" class="btn-check ar-hig-si" name="hig_${idx}" id="hig_si_${idx}" value="SI" checked>
-                            <label class="btn btn-outline-success fw-bold" for="hig_si_${idx}">SI</label>
+                            <label class="btn fw-bold" for="hig_si_${idx}">SI</label>
 
                             <input type="radio" class="btn-check ar-hig-no" name="hig_${idx}" id="hig_no_${idx}" value="NO">
-                            <label class="btn btn-outline-danger fw-bold" for="hig_no_${idx}">NO</label>
+                            <label class="btn fw-bold" for="hig_no_${idx}">NO</label>
                         </div>
                     </div>
                 </div>
