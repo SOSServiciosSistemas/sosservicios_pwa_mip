@@ -98,14 +98,15 @@
             <div class="card card-custom p-3">
                 <div class="header-seccion">
                     <span>1. Áreas Evaluadas y Hallazgos</span>
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="agregarAreaRiesgo()">
-                        <i class="fa fa-plus me-1"></i> Agregar Área
-                    </button>
                 </div>
 
                 <div id="contenedor-areas-riesgo">
                     <!-- Tarjetas de área dinámicas -->
                 </div>
+
+                <button type="button" class="btn btn-outline-primary w-100 fw-bold py-2 mt-1" onclick="agregarAreaRiesgo()">
+                    <i class="fa fa-plus me-1"></i> Agregar Área
+                </button>
             </div>
 
             <!-- 2. Comentarios Adicionales -->
@@ -153,7 +154,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../config.js?v=34"></script>
+    <script src="../config.js?v=36"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const folio = urlParams.get('folio');
@@ -314,6 +315,7 @@
             `;
 
             contenedor.appendChild(div);
+            renumerarAreas();
             actualizarBotonesEliminar();
         }
 
