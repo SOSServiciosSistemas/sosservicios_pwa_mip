@@ -1033,7 +1033,7 @@ window.cargarHistorial = async function() {
                         }
                     } else if (tipoServ === 'inspección') {
                         if (subtipo === 'Analisis_Riesgos') {
-                            botonesAccion = `<br><a class="btn btn-sm btn-outline-warning text-dark fw-bold mt-2" href="#" onclick="alert('Formato de Análisis de Riesgos en preparación.'); return false;">⚠️ Análisis de Riesgos</a>`;
+                            botonesAccion = `<br><a class="btn btn-sm btn-outline-warning text-dark fw-bold mt-2" href="../documentosclientes/analisis_riesgos.html?folio=${orden.id_orden}" target="_blank">⚠️ Análisis de Riesgos</a>`;
                         } else {
                             botonesAccion = `
                                 <br>

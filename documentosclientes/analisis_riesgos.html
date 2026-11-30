@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport fijado a 850px para mantener proporciones exactas en pantalla móvil -->
+    <meta name="viewport" content="width=850, user-scalable=yes">
+    <title>Reporte Análisis de Riesgos - SOS Servicios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            background-color: #525659;
+            margin: 0;
+            padding: 12px 0 60px 0;
+            font-size: 0.68rem;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #000;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .contenedor-externo-hoja {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Dimensiones ajustadas para hoja física Carta / Letter sin desbordes al exportar PDF */
+        .hoja-impresion {
+            background: white;
+            width: 100%;
+            max-width: 20.2cm;
+            margin: 0 auto;
+            padding: 0.3cm 0.5cm;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .tabla-riesgos {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.62rem;
+            table-layout: fixed;
+        }
+
+        .tabla-riesgos th,
+        .tabla-riesgos td {
+            border: 1px solid #000;
+            padding: 2px 3px;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        .tabla-riesgos thead th {
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+            background-color: #fff;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .col-borde-izq {
+            border-left: 1.8px solid #000 !important;
+        }
+
+        .col-borde-der {
+            border-right: 1.8px solid #000 !important;
+        }
+
+        .texto-vertical {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: inline-block;
+            white-space: normal;
+            text-align: center;
+            line-height: 1.1;
+            font-size: 0.55rem;
+            font-weight: bold;
+            margin: 0 auto;
+            max-height: 82px;
+        }
+
+        .texto-vertical-sub {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: inline-block;
+            white-space: nowrap;
+            text-align: center;
+            line-height: 1.1;
+            font-size: 0.52rem;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+
+        .caja-comentarios {
+            border: 1.8px solid #000;
+            border-top: none;
+            min-height: 80px;
+            padding: 4px 6px;
+            font-size: 0.63rem;
+            background: #fff;
+        }
+
+        .linea-firma {
+            border-top: 1.2px solid #000;
+            margin-top: 4px;
+            padding-top: 3px;
+            font-weight: normal;
+            text-align: center;
+            font-size: 0.68rem;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .hoja-impresion {
+                box-shadow: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                padding: 0.2cm 0.4cm !important;
+                margin: 0 !important;
+            }
+            .no-imprimir {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor-externo-hoja">
+
+        <!-- Barra Superior Flotante para Acciones -->
+        <div class="no-imprimir" style="width: 100%; max-width: 20.2cm; margin: 0 auto 10px auto; display: flex; justify-content: space-between; align-items: center;">
+            <button class="btn btn-secondary btn-sm" onclick="window.location.href='../viewtecnico/tecnico.html'">
+                <i class="fa fa-arrow-left me-1"></i> Inicio Técnico
+            </button>
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary btn-sm" onclick="window.print()">
+                    <i class="fa fa-print me-1"></i> Imprimir Reporte
+                </button>
+                <button id="btn-top-firmar" class="btn btn-success btn-sm fw-bold">
+                    <i class="fas fa-pen me-1"></i> Firmar con Cliente
+                </button>
+            </div>
+        </div>
+
+        <!-- EL DOCUMENTO OFICIAL -->
+        <div class="hoja-impresion" id="hoja-reporte">
+
+            <!-- ENCABEZADO -->
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+                <tr>
+                    <!-- LOGO Y WEB -->
+                    <td style="width: 25%; vertical-align: top;">
+                        <img src="../img/logo-SOS-Plagas.webp" alt="SOS Logo" style="max-width: 135px; height: auto;">
+                        <div style="font-size: 0.60rem; color: #0056b3; font-weight: bold; margin-top: 2px;">www.sosservicios.com.mx</div>
+                    </td>
+
+                    <!-- DATOS FISCALES SOS Y TÍTULO -->
+                    <td style="width: 45%; text-align: center; vertical-align: top;">
+                        <div class="fw-bold" style="font-size: 0.95rem; line-height: 1.15;">S.O.S. SERVICIOS</div>
+                        <div style="font-size: 0.65rem; line-height: 1.25;">Av. Pradera # 2716, Col. Parques del Sur</div>
+                        <div style="font-size: 0.65rem; line-height: 1.25;">León, Gto. México &nbsp; C.P. 37536</div>
+                        <div style="font-size: 0.65rem; line-height: 1.25;">Tel. +52 477 273 19 07 / +52 477 363 95 30</div>
+
+                        <div style="background-color: #f8f9fa; border: 1.2px solid #000; font-weight: bold; font-size: 0.78rem; padding: 3px 6px; margin-top: 6px; letter-spacing: 0.4px;">
+                            REPORTE ANALISIS DE RIESGOS
+                        </div>
+                    </td>
+
+                    <!-- FOLIO Y FECHA -->
+                    <td style="width: 30%; vertical-align: top; padding-left: 16px;">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold" style="font-size: 0.85rem;">FOLIO:</span>
+                            <span class="text-danger fw-bold" style="font-size: 0.95rem;" id="rep-folio">-----</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span style="font-size: 0.75rem;"><strong>fecha:</strong></span>
+                            <span style="font-size: 0.75rem; font-weight: 500;" id="rep-fecha">--/--/----</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- DATOS DEL CLIENTE -->
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.62rem; line-height: 1.5; margin-bottom: 14px;">
+                <tr>
+                    <td style="width: 65%; padding: 1px 0;">
+                        <span>Nombre del Cliente:</span> <strong class="ms-1" id="rep-cliente">---</strong>
+                    </td>
+                    <td style="width: 35%; padding: 1px 0;">
+                        <span>Hora de Entrada:</span> <strong class="ms-1" id="rep-hora-entrada">--:--</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 1px 0;">
+                        <span>Domicilio:</span> <strong class="ms-1" id="rep-domicilio">---</strong>
+                    </td>
+                    <td style="padding: 1px 0;">
+                        <span>Hora de Salida:</span> <strong class="ms-1" id="rep-hora-salida">--:--</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 1px 0;">
+                        <span>Giro del Cliente:</span> <strong class="ms-1" id="rep-giro">---</strong>
+                        <span style="margin-left: 20px;">Ciudad:</span> <strong class="ms-1" id="rep-ciudad">---</strong>
+                    </td>
+                    <td style="padding: 1px 0;">
+                        <span>Teléfono:</span> <strong class="ms-1" id="rep-telefono">---</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="padding: 1px 0;">
+                        <span>Contacto:</span> <strong class="ms-1" id="rep-contacto">---</strong>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- TABLA PRINCIPAL: ANÁLISIS DE RIESGOS -->
+            <table class="tabla-riesgos">
+                <thead>
+                    <tr>
+                        <!-- Col 1: Inspector + Area -->
+                        <th rowspan="2" style="width: 21%; border-left: none; padding: 4px 6px; vertical-align: bottom;" class="col-borde-der">
+                            <div style="margin-bottom: 18px;">
+                                <div style="border-bottom: 1.2px solid #000; font-size: 0.60rem; min-height: 14px; padding-bottom: 1px;" id="rep-inspector-nombre">&nbsp;</div>
+                                <div style="font-size: 0.56rem; margin-top: 2px;">INSPECTOR</div>
+                            </div>
+                            <div style="font-size: 0.64rem; letter-spacing: 0.5px;">AREA</div>
+                        </th>
+
+                        <!-- Col 2-3: Infestación Activa Encontrada -->
+                        <th colspan="2" class="col-borde-izq col-borde-der" style="width: 7%; height: 84px; border-bottom: 1.2px solid #000;">
+                            <span class="texto-vertical">INFESTACION<br>ACTIVA<br>ENCONTRADA</span>
+                        </th>
+
+                        <!-- Col 4: Plaga Encontrada -->
+                        <th rowspan="2" style="width: 19%; font-size: 0.60rem;" class="col-borde-der">
+                            PLAGA ENCONTRADA (Especificar)
+                        </th>
+
+                        <!-- Col 5-6: Condiciones de Higiene Satisfactorias -->
+                        <th colspan="2" class="col-borde-izq col-borde-der" style="width: 7%; height: 84px; border-bottom: 1.2px solid #000;">
+                            <span class="texto-vertical">CONDICIONES DE<br>HIGIENE<br>SATISFACTORIAS</span>
+                        </th>
+
+                        <!-- Col 7-8: Requiere Acciones Correctivas -->
+                        <th colspan="2" class="col-borde-izq col-borde-der" style="width: 7%; height: 84px; border-bottom: 1.2px solid #000;">
+                            <span class="texto-vertical">REQUIERE ACCIONES<br>CORRECTIVAS</span>
+                        </th>
+
+                        <!-- Col 9: Acción Correctiva Requerida -->
+                        <th rowspan="2" style="width: 39%; border-right: none; font-size: 0.60rem;">
+                            ACCION CORRECTIVA REQUERIDA
+                        </th>
+                    </tr>
+                    <tr>
+                        <!-- Subheaders de SI / NO / POR S.O.S. / POR EL CLIENTE -->
+                        <th class="col-borde-izq" style="width: 3.5%; font-size: 0.54rem; height: 58px; vertical-align: bottom;">SI</th>
+                        <th class="col-borde-der" style="width: 3.5%; font-size: 0.54rem; vertical-align: bottom;">NO</th>
+
+                        <th class="col-borde-izq" style="width: 3.5%; font-size: 0.54rem; vertical-align: bottom;">SI</th>
+                        <th class="col-borde-der" style="width: 3.5%; font-size: 0.54rem; vertical-align: bottom;">NO</th>
+
+                        <th class="col-borde-izq" style="width: 3.5%; padding: 2px 1px;"><span class="texto-vertical-sub">POR S.O.S.</span></th>
+                        <th class="col-borde-der" style="width: 3.5%; padding: 2px 1px;"><span class="texto-vertical-sub">POR EL CLIENTE</span></th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-riesgos-cuerpo">
+                    <!-- Filas dinámicas -->
+                </tbody>
+            </table>
+
+            <!-- RECUADRO DE COMENTARIOS ADICIONALES -->
+            <div class="caja-comentarios">
+                <div style="font-size: 0.62rem; text-decoration: underline;">Comentarios Adicionales:</div>
+                <div id="rep-comentarios" style="margin-top: 4px; white-space: pre-wrap; line-height: 1.3; font-size: 0.63rem;"></div>
+            </div>
+
+            <!-- SECCIÓN DE FIRMAS (INSPECTOR A LA IZQUIERDA, CLIENTE A LA DERECHA) -->
+            <table style="width: 100%; border-collapse: collapse; margin-top: 22px;">
+                <tr>
+                    <!-- FIRMA INSPECTOR -->
+                    <td style="width: 50%; text-align: center; vertical-align: bottom; padding: 0 35px;">
+                        <div style="height: 55px; display: flex; align-items: flex-end; justify-content: center;">
+                            <img id="img-firma-inspector" src="" alt="Firma Inspector" style="max-height: 55px; max-width: 90%; display: none;">
+                        </div>
+                        <div class="linea-firma" id="lbl-firma-inspector">Firma del Inspector</div>
+                    </td>
+
+                    <!-- FIRMA CLIENTE -->
+                    <td style="width: 50%; text-align: center; vertical-align: bottom; padding: 0 35px;">
+                        <div style="height: 55px; display: flex; align-items: flex-end; justify-content: center;">
+                            <img id="img-firma-cliente" src="" alt="Firma Cliente" style="max-height: 55px; max-width: 90%; display: none;">
+                        </div>
+                        <div class="linea-firma" id="lbl-firma-cliente">Firma del Cliente</div>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- BOTÓN INFERIOR FLOTANTE PARA FIRMA CON CLIENTE -->
+        <div class="no-imprimir text-center" style="position: sticky; bottom: 15px; width: 820px; margin: 15px auto; z-index: 99;" id="zona-boton-firmar">
+            <button id="btn-abrir-firma" class="btn btn-success btn-lg px-5 shadow-lg rounded-pill fw-bold" style="font-size: 1.05rem; border: 2px solid #fff;">
+                <i class="fas fa-pen me-2"></i> Firmar Reporte con Cliente
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MODAL DE FIRMA A PANTALLA COMPLETA -->
+    <div id="modal-firma" class="d-none no-imprimir"
+        style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #f8f9fa; z-index: 9999; display: flex; flex-direction: column;">
+
+        <div class="p-2 bg-dark text-white d-flex justify-content-between align-items-center shadow"
+            style="flex-shrink: 0;">
+            <h6 class="m-0"><i class="fas fa-mobile-alt me-2"></i> Gire su dispositivo para firmar cómodamente</h6>
+            <button id="btn-cerrar-firma" class="btn btn-danger btn-sm">Cancelar</button>
+        </div>
+
+        <div style="flex: 1; position: relative; margin: 10px; border: 2px dashed #198754; background: white; border-radius: 10px; min-height: 0;">
+            <canvas id="pizarra-firma" style="width: 100%; height: 100%; touch-action: none;"></canvas>
+        </div>
+
+        <div class="p-2 d-flex justify-content-around bg-light border-top shadow-lg"
+            style="flex-shrink: 0; padding-bottom: max(10px, env(safe-area-inset-bottom));">
+            <button id="btn-borrar-firma" class="btn btn-warning fw-bold shadow-sm">
+                <i class="fas fa-eraser me-1"></i> Borrar
+            </button>
+            <button id="btn-guardar-firma" class="btn btn-success fw-bold shadow-sm">
+                <i class="fas fa-check-circle me-1"></i> Guardar Firma y Finalizar
+            </button>
+        </div>
+    </div>
+
+    <script src="../config.js?v=34"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const folio = urlParams.get('folio');
+
+        let signaturePad = null;
+        const canvas = document.getElementById('pizarra-firma');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!folio) {
+                alert("No se especificó ningún folio de servicio.");
+                return;
+            }
+
+            if (canvas) {
+                signaturePad = new SignaturePad(canvas, {
+                    backgroundColor: 'rgb(255, 255, 255)',
+                    minWidth: 4,
+                    maxWidth: 8
+                });
+            }
+
+            configurarEventosFirma();
+            await cargarAnalisisRiesgos(folio);
+        });
+
+        function configurarEventosFirma() {
+            const modalFirma = document.getElementById('modal-firma');
+            const btnAbrirFirma = document.getElementById('btn-abrir-firma');
+            const btnTopFirmar = document.getElementById('btn-top-firmar');
+            const btnCerrarFirma = document.getElementById('btn-cerrar-firma');
+            const btnBorrarFirma = document.getElementById('btn-borrar-firma');
+            const btnGuardarFirma = document.getElementById('btn-guardar-firma');
+
+            const abrirModal = () => {
+                modalFirma.classList.remove('d-none');
+                document.body.style.overflow = 'hidden';
+                setTimeout(redimensionarCanvas, 100);
+            };
+
+            const cerrarModal = () => {
+                modalFirma.classList.add('d-none');
+                document.body.style.overflow = 'auto';
+            };
+
+            if (btnAbrirFirma) btnAbrirFirma.addEventListener('click', abrirModal);
+            if (btnTopFirmar) btnTopFirmar.addEventListener('click', abrirModal);
+            if (btnCerrarFirma) btnCerrarFirma.addEventListener('click', cerrarModal);
+
+            if (btnBorrarFirma) {
+                btnBorrarFirma.addEventListener('click', () => {
+                    if (signaturePad) signaturePad.clear();
+                });
+            }
+
+            if (btnGuardarFirma) {
+                btnGuardarFirma.addEventListener('click', guardarFirmaYFinalizar);
+            }
+
+            window.addEventListener("resize", () => {
+                if (modalFirma && !modalFirma.classList.contains('d-none')) {
+                    redimensionarCanvas();
+                }
+            });
+        }
+
+        function redimensionarCanvas() {
+            if (!canvas) return;
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * ratio;
+            canvas.height = rect.height * ratio;
+            const ctx = canvas.getContext("2d");
+            ctx.scale(ratio, ratio);
+            if (signaturePad) signaturePad.clear();
+        }
+
+        function recortarFirma(canvasSrc) {
+            const ctx = canvasSrc.getContext('2d');
+            const w = canvasSrc.width;
+            const h = canvasSrc.height;
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+
+            let minX = w, minY = h, maxX = 0, maxY = 0;
+            let pixelEncontrado = false;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const idx = (y * w + x) * 4;
+                    const r = data[idx];
+                    const g = data[idx + 1];
+                    const b = data[idx + 2];
+                    const a = data[idx + 3];
+
+                    if (a > 20 && (r < 240 || g < 240 || b < 240)) {
+                        pixelEncontrado = true;
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            if (!pixelEncontrado) {
+                return canvasSrc.toDataURL("image/png");
+            }
+
+            const padding = Math.max(15, Math.round(w * 0.02));
+            minX = Math.max(0, minX - padding);
+            minY = Math.max(0, minY - padding);
+            maxX = Math.min(w, maxX + padding);
+            maxY = Math.min(h, maxY + padding);
+
+            const cropW = maxX - minX;
+            const cropH = maxY - minY;
+
+            const cropped = document.createElement('canvas');
+            cropped.width = cropW;
+            cropped.height = cropH;
+            const cCtx = cropped.getContext('2d');
+
+            cCtx.fillStyle = '#ffffff';
+            cCtx.fillRect(0, 0, cropW, cropH);
+
+            cCtx.drawImage(
+                canvasSrc,
+                minX, minY, cropW, cropH,
+                0, 0, cropW, cropH
+            );
+
+            return cropped.toDataURL("image/png");
+        }
+
+        async function cargarAnalisisRiesgos(idOrden) {
+            try {
+                const res = await fetch(`${BASE_URL}/api/ordenes/${idOrden}/reporte-final`);
+                if (!res.ok) {
+                    throw new Error(`Código ${res.status}: ${res.statusText}`);
+                }
+                const data = await res.json();
+
+                if (!data.exito || !data.orden) {
+                    alert("Error al cargar el reporte: " + (data.error || 'Orden no encontrada'));
+                    return;
+                }
+
+                const o = data.orden;
+                const det = o.detalles_completos || {};
+
+                // Folio y Fecha
+                document.getElementById('rep-folio').innerText = o.id_orden.toString().padStart(5, '0');
+                if (o.fecha_servicio) {
+                    const f = new Date(o.fecha_servicio);
+                    document.getElementById('rep-fecha').innerText = f.toLocaleDateString('es-MX');
+                }
+
+                // Datos del Cliente
+                document.getElementById('rep-cliente').innerText = (o.nombre_cliente || 'N/A').toUpperCase();
+                const domParts = [o.direccion_completa, o.colonia].filter(Boolean);
+                document.getElementById('rep-domicilio').innerText = (domParts.join(', ') || '---').toUpperCase();
+                document.getElementById('rep-giro').innerText = (o.giro_comercial || 'Comercial').toUpperCase();
+                document.getElementById('rep-ciudad').innerText = (o.ciudad || 'León, GTO').toUpperCase();
+                document.getElementById('rep-contacto').innerText = (o.persona_contacto || o.nombre_cliente || 'N/A').toUpperCase();
+                const telStr = Array.isArray(o.telefono) ? o.telefono.filter(Boolean).join(', ') : (o.telefono || '---');
+                document.getElementById('rep-telefono').innerText = telStr;
+
+                // Horas en formato 24 hrs (Ajuste UTC-6 para León, Guanajuato)
+                const formatHora24 = (fechaISO) => {
+                    if (!fechaISO) return '--:--';
+                    if (typeof fechaISO === 'string' && /^\d{2}:\d{2}(:\d{2})?$/.test(fechaISO.trim())) {
+                        return fechaISO.trim().substring(0, 5);
+                    }
+                    let d = new Date(fechaISO);
+                    if (isNaN(d.getTime())) return fechaISO;
+                    d.setHours(d.getHours() - 6);
+                    return d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
+                };
+                document.getElementById('rep-hora-entrada').innerText = formatHora24(o.hora_llegada);
+                document.getElementById('rep-hora-salida').innerText = formatHora24(o.hora_salida);
+
+                // Nombre del Inspector en la cabecera de la tabla
+                document.getElementById('rep-inspector-nombre').innerText = (o.nombre_tecnico || '').toUpperCase() || '\u00A0';
+
+                // Tabla de Análisis de Riesgos
+                const filas = Array.isArray(det.tabla_riesgos) ? det.tabla_riesgos : [];
+                const tbody = document.getElementById('tabla-riesgos-cuerpo');
+                tbody.innerHTML = '';
+
+                const totalFilasVisibles = Math.max(14, filas.length);
+                for (let i = 0; i < totalFilasVisibles; i++) {
+                    const row = filas[i];
+                    if (row) {
+                        const infSi = row.infestacion_activa === 'SI' ? 'X' : '';
+                        const infNo = row.infestacion_activa === 'NO' ? 'X' : '';
+                        const higSi = row.higiene_satisfactoria === 'SI' ? 'X' : '';
+                        const higNo = row.higiene_satisfactoria === 'NO' ? 'X' : '';
+                        const accSos = row.accion_sos ? 'X' : '';
+                        const accCli = row.accion_cliente ? 'X' : '';
+
+                        tbody.innerHTML += `
+                            <tr style="min-height: 17px;">
+                                <td style="border-left: none; font-weight: bold; padding: 2px 4px;" class="col-borde-der">${row.area || ''}</td>
+                                <td class="text-center fw-bold col-borde-izq">${infSi}</td>
+                                <td class="text-center fw-bold col-borde-der">${infNo}</td>
+                                <td style="padding: 2px 4px;" class="col-borde-der">${row.plaga_encontrada || ''}</td>
+                                <td class="text-center fw-bold col-borde-izq">${higSi}</td>
+                                <td class="text-center fw-bold col-borde-der">${higNo}</td>
+                                <td class="text-center fw-bold col-borde-izq">${accSos}</td>
+                                <td class="text-center fw-bold col-borde-der">${accCli}</td>
+                                <td style="border-right: none; padding: 2px 4px;">${row.accion_correctiva || ''}</td>
+                            </tr>
+                        `;
+                    } else {
+                        tbody.innerHTML += `
+                            <tr style="height: 17px;">
+                                <td style="border-left: none;" class="col-borde-der"></td>
+                                <td class="col-borde-izq"></td>
+                                <td class="col-borde-der"></td>
+                                <td class="col-borde-der"></td>
+                                <td class="col-borde-izq"></td>
+                                <td class="col-borde-der"></td>
+                                <td class="col-borde-izq"></td>
+                                <td class="col-borde-der"></td>
+                                <td style="border-right: none;"></td>
+                            </tr>
+                        `;
+                    }
+                }
+
+                // Comentarios Adicionales
+                document.getElementById('rep-comentarios').innerText = det.comentarios_adicionales || '';
+
+                // Firmas (Inspector a la izquierda, Cliente a la derecha)
+                const firmaInsp = det.firma_inspector || o.firma_tecnico;
+                if (firmaInsp) {
+                    const imgI = document.getElementById('img-firma-inspector');
+                    imgI.src = firmaInsp;
+                    imgI.style.display = 'block';
+                }
+                if (o.nombre_tecnico) {
+                    document.getElementById('lbl-firma-inspector').innerText = `${o.nombre_tecnico}\nFirma del Inspector`;
+                }
+
+                if (det.firma_cliente) {
+                    const imgC = document.getElementById('img-firma-cliente');
+                    imgC.src = det.firma_cliente;
+                    imgC.style.display = 'block';
+
+                    const btnAbrirFirma = document.getElementById('btn-abrir-firma');
+                    if (btnAbrirFirma) {
+                        btnAbrirFirma.innerHTML = `<i class="fas fa-check-circle me-2"></i> Reporte Firmado (Modificar)`;
+                        btnAbrirFirma.classList.remove('btn-success');
+                        btnAbrirFirma.classList.add('btn-outline-success');
+                    }
+                }
+                const nombreCliFirma = o.persona_contacto || o.nombre_cliente || '';
+                if (nombreCliFirma) {
+                    document.getElementById('lbl-firma-cliente').innerText = `${nombreCliFirma}\nFirma del Cliente`;
+                }
+
+            } catch (err) {
+                console.error("Error al cargar reporte:", err);
+                alert("Error de conexión al cargar el análisis de riesgos.");
+            }
+        }
+
+        async function guardarFirmaYFinalizar() {
+            if (!signaturePad || signaturePad.isEmpty()) {
+                alert("Por favor solicite al cliente que firme en el recuadro antes de guardar.");
+                return;
+            }
+
+            const modalFirma = document.getElementById('modal-firma');
+            modalFirma.classList.add('d-none');
+            document.body.style.overflow = 'auto';
+
+            const btnAbrirFirma = document.getElementById('btn-abrir-firma');
+            const btnTopFirmar = document.getElementById('btn-top-firmar');
+            const zonaBotonFirmar = document.getElementById('zona-boton-firmar');
+
+            if (btnAbrirFirma) {
+                btnAbrirFirma.innerHTML = `<i class="fas fa-spinner fa-spin me-2"></i> Guardando firma y generando PDF...`;
+                btnAbrirFirma.disabled = true;
+            }
+            if (btnTopFirmar) btnTopFirmar.disabled = true;
+
+            const imagenFirma = recortarFirma(canvas);
+            const imgElement = document.getElementById('img-firma-cliente');
+            imgElement.src = imagenFirma;
+            imgElement.style.display = 'block';
+
+            setTimeout(async () => {
+                try {
+                    const resFirma = await fetch(`${BASE_URL}/api/reportes/${folio}/firma-cliente`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ firma_cliente: imagenFirma })
+                    });
+                    const dataFirma = await resFirma.json();
+                    if (!dataFirma.exito) {
+                        console.warn("Aviso al guardar firma en BD:", dataFirma.error);
+                    }
+
+                    if (typeof html2pdf !== 'undefined') {
+                        try {
+                            if (zonaBotonFirmar) zonaBotonFirmar.style.display = 'none';
+                            window.scrollTo(0, 0);
+
+                            const elementoHoja = document.getElementById('hoja-reporte');
+                            const sombraOriginal = elementoHoja.style.boxShadow;
+                            elementoHoja.style.boxShadow = 'none';
+
+                            const opciones = {
+                                margin: [0.2, 0.3, 0.2, 0.3],
+                                filename: `Reporte_Analisis_Riesgos_${folio}.pdf`,
+                                image: { type: 'jpeg', quality: 0.98 },
+                                html2canvas: {
+                                    scale: 2,
+                                    useCORS: true,
+                                    scrollX: 0,
+                                    scrollY: 0,
+                                    windowWidth: 1024
+                                },
+                                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+                            };
+
+                            const pdfBase64 = await html2pdf().set(opciones).from(elementoHoja).output('datauristring');
+                            elementoHoja.style.boxShadow = sombraOriginal;
+
+                            await fetch(`${BASE_URL}/api/reportes/guardar-pdf`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ folio: folio, pdfBase64: pdfBase64, firma_cliente: imagenFirma })
+                            });
+                        } catch (errPdf) {
+                            console.warn("Aviso al generar PDF en servidor:", errPdf);
+                        } finally {
+                            if (zonaBotonFirmar) zonaBotonFirmar.style.display = 'block';
+                        }
+                    }
+
+                    alert("¡Reporte de Análisis de Riesgos firmado y guardado exitosamente!");
+                    window.location.href = "../viewtecnico/tecnico.html";
+
+                } catch (err) {
+                    console.error("Error al guardar firma:", err);
+                    alert("Ocurrió un error al guardar la firma: " + err.message);
+                    if (btnAbrirFirma) {
+                        btnAbrirFirma.innerHTML = `<i class="fas fa-pen me-2"></i> Firmar Reporte con Cliente`;
+                        btnAbrirFirma.disabled = false;
+                    }
+                    if (btnTopFirmar) btnTopFirmar.disabled = false;
+                }
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>

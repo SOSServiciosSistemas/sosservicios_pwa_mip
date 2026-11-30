@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Riesgos - SOS Servicios</title>
+    <link rel="manifest" href="../manifest.json">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-size: 0.85rem;
+            padding-bottom: 80px;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 15px;
+            background: #fff;
+        }
+
+        .header-seccion {
+            font-weight: bold;
+            font-size: 0.88rem;
+            color: #0b5394;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta-area {
+            border-left: 5px solid #f59e0b;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+        }
+
+        .chip-plaga {
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar Superior -->
+    <nav class="navbar navbar-dark shadow-sm sticky-top" style="background-color: #0b5394;">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h6 text-truncate" id="nav-titulo" style="max-width: 75%;">
+                ⚠️ Análisis de Riesgos
+            </span>
+            <button id="btn-volver" class="btn btn-sm btn-outline-light">Volver</button>
+        </div>
+    </nav>
+
+    <div class="container mt-3 px-2">
+
+        <!-- Resumen de Orden y Cliente -->
+        <div class="card card-custom p-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="badge bg-warning text-dark px-2 py-1 fs-6" id="badge-folio">Folio: -----</span>
+                <span class="text-muted fw-bold" id="txt-fecha">--/--/----</span>
+            </div>
+            <h5 class="fw-bold text-primary mb-1" id="txt-cliente">Cargando cliente...</h5>
+            <div class="text-secondary small" id="txt-direccion">Dirección...</div>
+            <div class="text-secondary small mt-1" id="txt-inspector">Inspector: ---</div>
+        </div>
+
+        <form id="form-analisis-riesgos">
+
+            <!-- 1. Áreas Evaluadas -->
+            <div class="card card-custom p-3">
+                <div class="header-seccion">
+                    <span>1. Áreas Evaluadas y Hallazgos</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="agregarAreaRiesgo()">
+                        <i class="fa fa-plus me-1"></i> Agregar Área
+                    </button>
+                </div>
+
+                <div id="contenedor-areas-riesgo">
+                    <!-- Tarjetas de área dinámicas -->
+                </div>
+            </div>
+
+            <!-- 2. Comentarios Adicionales -->
+            <div class="card card-custom p-3">
+                <div class="header-seccion">
+                    <span>2. Comentarios Adicionales</span>
+                </div>
+                <textarea class="form-control" id="txt-comentarios-adicionales" rows="3"
+                    placeholder="Observaciones o notas adicionales de la inspección de riesgos (opcional)..."></textarea>
+            </div>
+
+            <!-- 3. Cobro del Servicio -->
+            <div class="card card-custom p-3">
+                <div class="header-seccion">
+                    <span>3. Cobro del Servicio</span>
+                </div>
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-5">
+                        <label class="form-label fw-bold text-secondary small">Monto Cobrado / Recibido ($)</label>
+                        <input type="number" step="any" min="0" class="form-control fw-bold fs-6" id="monto-cobrado"
+                            placeholder="0.00" oninput="alCambiarMontoCobrado(this)">
+                    </div>
+                    <div class="col-12 col-md-7">
+                        <label class="form-label fw-bold text-secondary small">Tipo / Forma de Pago</label>
+                        <select class="form-select fw-bold" id="sel-tipo-pago">
+                            <option value="Efectivo" selected>💵 Efectivo</option>
+                            <option value="Transferencia">📱 Transferencia</option>
+                            <option value="Tarjeta">💳 Tarjeta (Terminal)</option>
+                            <option value="Cheque">📝 Cheque</option>
+                            <option value="Sin Cobro / Pendiente">⏳ Sin Cobro / Pendiente</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón Guardar -->
+            <div class="mt-4 mb-5">
+                <button type="submit" class="btn btn-warning text-dark w-100 py-3 fw-bold shadow-lg fs-6"
+                    id="btn-guardar-reporte">
+                    <i class="fa fa-file-signature me-2"></i> Guardar y Revisar Reporte con Cliente ➔
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../config.js?v=34"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const folio = urlParams.get('folio');
+
+        let ordenActual = null;
+        let contadorAreas = 0;
+
+        const PLAGAS_SUGERIDAS = [
+            'Cucaracha Alemana',
+            'Cucaracha Americana',
+            'Roedores',
+            'Hormiga',
+            'Mosca',
+            'Araña',
+            'Alacrán',
+            'Sin plaga / N/A'
+        ];
+
+        document.getElementById('btn-volver').onclick = () => {
+            window.location.href = `orden.html?folio=${folio}`;
+        };
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!folio) {
+                alert("No se especificó un folio.");
+                window.location.href = "tecnico.html";
+                return;
+            }
+
+            if (!localStorage.getItem('hora_inicio_' + folio)) {
+                localStorage.setItem('hora_inicio_' + folio, new Date().toISOString());
+            }
+
+            const nombreTec = localStorage.getItem('nombreUsuario') || 'Inspector Especialista';
+            document.getElementById('txt-inspector').innerText = `Inspector: ${nombreTec}`;
+
+            await cargarDatosOrden(folio);
+            agregarAreaRiesgo('ÁREA DE PRODUCCIÓN');
+        });
+
+        async function cargarDatosOrden(id) {
+            try {
+                const res = await fetch(`${BASE_URL}/api/orden/${id}`);
+                const data = await res.json();
+                if (!data.exito) {
+                    alert("No se pudo cargar la orden: " + (data.error || 'Desconocido'));
+                    return;
+                }
+
+                ordenActual = data.orden;
+                document.getElementById('nav-titulo').innerText = `Folio #${ordenActual.id_orden} - Análisis de Riesgos`;
+                document.getElementById('badge-folio').innerText = `Folio: ${ordenActual.id_orden.toString().padStart(5, '0')}`;
+                document.getElementById('txt-fecha').innerText = new Date(ordenActual.fecha_programada).toLocaleDateString('es-MX');
+                document.getElementById('txt-cliente').innerText = (ordenActual.nombre_cliente || '').toUpperCase();
+                document.getElementById('txt-direccion').innerText = [ordenActual.domicilio, ordenActual.colonia, ordenActual.ciudad].filter(Boolean).join(', ');
+
+                const costoVal = parseFloat(ordenActual.costo) || 0;
+                document.getElementById('monto-cobrado').value = costoVal;
+                alCambiarMontoCobrado(document.getElementById('monto-cobrado'));
+            } catch (err) {
+                console.error("Error al cargar orden:", err);
+            }
+        }
+
+        function alCambiarMontoCobrado(input) {
+            const val = parseFloat(input.value) || 0;
+            const sel = document.getElementById('sel-tipo-pago');
+            if (val > 0 && sel.value === 'Sin Cobro / Pendiente') {
+                sel.value = 'Efectivo';
+            } else if (val <= 0) {
+                sel.value = 'Sin Cobro / Pendiente';
+            }
+        }
+
+        function agregarAreaRiesgo(nombrePorDefecto = '') {
+            contadorAreas++;
+            const idx = contadorAreas;
+            const contenedor = document.getElementById('contenedor-areas-riesgo');
+
+            const chipsHTML = PLAGAS_SUGERIDAS.map(p => `
+                <span class="badge bg-light text-dark border chip-plaga" onclick="agregarPlagaATexto(this, '${p}')">+ ${p}</span>
+            `).join('');
+
+            const div = document.createElement('div');
+            div.className = 'tarjeta-area';
+            div.id = `tarjeta-area-${idx}`;
+
+            div.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+                    <span class="badge bg-warning text-dark px-2 py-1 fs-6 lbl-area-titulo">
+                        Área ${idx}
+                    </span>
+                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btn-eliminar-area" onclick="eliminarAreaRiesgo(this)">
+                        <i class="fa fa-trash"></i> Quitar
+                    </button>
+                </div>
+
+                <!-- Nombre del Área -->
+                <div class="mb-2">
+                    <label class="form-label small fw-bold text-secondary mb-1">Área / Zona Evaluada *</label>
+                    <input type="text" class="form-control form-control-sm fw-bold ar-nombre" value="${nombrePorDefecto}" placeholder="Ej. ALMACÉN DE MATERIA PRIMA" required>
+                </div>
+
+                <!-- Infestación Activa y Condiciones de Higiene -->
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-bold text-secondary mb-1 d-block">Infestación Activa *</label>
+                        <div class="btn-group btn-group-sm w-100" role="group">
+                            <input type="radio" class="btn-check ar-inf-si" name="inf_${idx}" id="inf_si_${idx}" value="SI">
+                            <label class="btn btn-outline-danger fw-bold" for="inf_si_${idx}">SI</label>
+
+                            <input type="radio" class="btn-check ar-inf-no" name="inf_${idx}" id="inf_no_${idx}" value="NO" checked>
+                            <label class="btn btn-outline-success fw-bold" for="inf_no_${idx}">NO</label>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label small fw-bold text-secondary mb-1 d-block">Higiene Satisfactoria *</label>
+                        <div class="btn-group btn-group-sm w-100" role="group">
+                            <input type="radio" class="btn-check ar-hig-si" name="hig_${idx}" id="hig_si_${idx}" value="SI" checked>
+                            <label class="btn btn-outline-success fw-bold" for="hig_si_${idx}">SI</label>
+
+                            <input type="radio" class="btn-check ar-hig-no" name="hig_${idx}" id="hig_no_${idx}" value="NO">
+                            <label class="btn btn-outline-danger fw-bold" for="hig_no_${idx}">NO</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plaga Encontrada -->
+                <div class="mb-2">
+                    <label class="form-label small fw-bold text-secondary mb-1">Plaga Encontrada (Especificar)</label>
+                    <input type="text" class="form-control form-control-sm ar-plaga" placeholder="Especifica la plaga o escribe N/A">
+                    <div class="d-flex flex-wrap gap-1 mt-1">
+                        ${chipsHTML}
+                    </div>
+                </div>
+
+                <!-- Requiere Acciones Correctivas -->
+                <div class="p-2 border rounded bg-light mb-2">
+                    <span class="small fw-bold text-secondary d-block mb-1">Requiere Acciones Correctivas:</span>
+                    <div class="d-flex gap-4">
+                        <div class="form-check">
+                            <input class="form-check-input ar-acc-sos" type="checkbox" id="acc_sos_${idx}">
+                            <label class="form-check-label fw-bold" for="acc_sos_${idx}">POR S.O.S.</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input ar-acc-cliente" type="checkbox" id="acc_cli_${idx}">
+                            <label class="form-check-label fw-bold" for="acc_cli_${idx}">POR EL CLIENTE</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acción Correctiva Requerida -->
+                <div>
+                    <label class="form-label small fw-bold text-secondary mb-1">Acción Correctiva Requerida</label>
+                    <textarea class="form-control form-control-sm ar-accion-txt" rows="2" placeholder="Describe la acción correctiva requerida para esta área..."></textarea>
+                </div>
+            `;
+
+            contenedor.appendChild(div);
+            actualizarBotonesEliminar();
+        }
+
+        function agregarPlagaATexto(chip, texto) {
+            const card = chip.closest('.tarjeta-area');
+            const input = card.querySelector('.ar-plaga');
+            if (!input) return;
+
+            if (texto === 'Sin plaga / N/A') {
+                input.value = 'N/A';
+                return;
+            }
+
+            const actual = input.value.trim();
+            if (!actual || actual.toUpperCase() === 'N/A') {
+                input.value = texto;
+            } else if (!actual.toLowerCase().includes(texto.toLowerCase())) {
+                input.value = `${actual}, ${texto}`;
+            }
+        }
+
+        function eliminarAreaRiesgo(btn) {
+            btn.closest('.tarjeta-area').remove();
+            renumerarAreas();
+            actualizarBotonesEliminar();
+        }
+
+        function renumerarAreas() {
+            document.querySelectorAll('.tarjeta-area').forEach((card, i) => {
+                card.querySelector('.lbl-area-titulo').innerText = `Área ${i + 1}`;
+            });
+        }
+
+        function actualizarBotonesEliminar() {
+            const cards = document.querySelectorAll('.tarjeta-area');
+            cards.forEach(c => {
+                const btn = c.querySelector('.btn-eliminar-area');
+                if (btn) btn.style.display = cards.length > 1 ? 'inline-block' : 'none';
+            });
+        }
+
+        document.getElementById('form-analisis-riesgos').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btnSubmit = document.getElementById('btn-guardar-reporte');
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<i class="fa fa-spinner fa-spin me-2"></i> Guardando y procesando...`;
+
+            const tablaRiesgos = [];
+            document.querySelectorAll('.tarjeta-area').forEach(card => {
+                const area = (card.querySelector('.ar-nombre').value || '').trim().toUpperCase();
+                if (!area) return;
+
+                const infSi = card.querySelector('.ar-inf-si').checked;
+                const higSi = card.querySelector('.ar-hig-si').checked;
+
+                tablaRiesgos.push({
+                    area: area,
+                    infestacion_activa: infSi ? 'SI' : 'NO',
+                    plaga_encontrada: (card.querySelector('.ar-plaga').value || '').trim(),
+                    higiene_satisfactoria: higSi ? 'SI' : 'NO',
+                    accion_sos: card.querySelector('.ar-acc-sos').checked,
+                    accion_cliente: card.querySelector('.ar-acc-cliente').checked,
+                    accion_correctiva: (card.querySelector('.ar-accion-txt').value || '').trim()
+                });
+            });
+
+            if (tablaRiesgos.length === 0) {
+                alert("Debes capturar al menos un área evaluada.");
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = `<i class="fa fa-file-signature me-2"></i> Guardar y Revisar Reporte con Cliente ➔`;
+                return;
+            }
+
+            const horaInicio = localStorage.getItem('hora_inicio_' + folio) || new Date().toISOString();
+            const horaFin = new Date().toISOString();
+            const montoCobradoVal = parseFloat(document.getElementById('monto-cobrado').value) || 0;
+            const tipoPagoVal = document.getElementById('sel-tipo-pago').value || (montoCobradoVal > 0 ? 'Efectivo' : 'Sin Cobro / Pendiente');
+
+            const detallesJSON = {
+                tipo_documento: 'analisis_riesgos',
+                tabla_riesgos: tablaRiesgos,
+                comentarios_adicionales: (document.getElementById('txt-comentarios-adicionales').value || '').trim(),
+                tabla_productos: [],
+                monto_cobrado: montoCobradoVal,
+                tipo_pago: tipoPagoVal,
+                metodo_pago: tipoPagoVal,
+                firma_cliente: null
+            };
+
+            try {
+                const respuesta = await fetch(`${BASE_URL}/api/reportes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id_orden: folio,
+                        letra: 'A',
+                        hora_inicio: horaInicio,
+                        hora_fin: horaFin,
+                        detalles: detallesJSON,
+                        id_tecnico: localStorage.getItem('idUsuario'),
+                        monto_cobrado: montoCobradoVal,
+                        tipo_pago: tipoPagoVal,
+                        metodo_pago: tipoPagoVal
+                    })
+                });
+
+                if (!respuesta.ok) {
+                    const txt = await respuesta.text().catch(() => '');
+                    throw new Error(`El servidor respondió con código ${respuesta.status}. ${txt}`);
+                }
+
+                const data = await respuesta.json();
+                if (data.exito) {
+                    localStorage.removeItem('hora_inicio_' + folio);
+                    window.location.href = `../documentosclientes/analisis_riesgos.html?folio=${folio}`;
+                } else {
+                    alert("Error al guardar: " + (data.error || 'Error desconocido'));
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerHTML = `<i class="fa fa-file-signature me-2"></i> Guardar y Revisar Reporte con Cliente ➔`;
+                }
+            } catch (err) {
+                console.error("Error al guardar análisis de riesgos:", err);
+                alert("Error de conexión al guardar el análisis: " + err.message);
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = `<i class="fa fa-file-signature me-2"></i> Guardar y Revisar Reporte con Cliente ➔`;
+            }
+        });
+    </script>
+</body>
+
+</html>

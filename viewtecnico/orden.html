@@ -94,7 +94,7 @@
                                     <div class="alert alert-warning text-center py-2 mb-3 fw-bold">
                                         ⚠️ Análisis de Riesgos Completado
                                     </div>
-                                    <a href="#" onclick="alert('Formato en preparación'); return false;" class="btn btn-warning w-100 fw-bold py-3 shadow-sm">
+                                    <a href="../documentosclientes/analisis_riesgos.html?folio=${folio}" class="btn btn-warning w-100 fw-bold py-3 shadow-sm">
                                         ⚠️ Ver Análisis de Riesgos
                                     </a>
                                 `;
@@ -151,7 +151,7 @@
                         } else if (tipoServ === 'inspección') {
                             if (subtipo === 'Analisis_Riesgos') {
                                 contenedorAcciones.innerHTML = `
-                                    <button class="btn btn-warning text-dark w-100 fw-bold py-3 shadow-sm" onclick="alert('Formato de Análisis de Riesgos en preparación.');">
+                                    <button class="btn btn-warning text-dark w-100 fw-bold py-3 shadow-sm" onclick="window.location.href='analisis_riesgos.html?folio=${folio}'">
                                         ⚠️ Llenar Análisis de Riesgos
                                     </button>
                                 `;
