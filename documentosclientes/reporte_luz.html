@@ -90,6 +90,7 @@
                 padding: 0 !important;
                 margin: 0 !important;
             }
+
             .hoja-impresion {
                 box-shadow: none !important;
                 width: 100% !important;
@@ -98,6 +99,7 @@
                 padding: 0.2cm 0.4cm !important;
                 margin: 0 !important;
             }
+
             .no-imprimir {
                 display: none !important;
             }
@@ -110,7 +112,8 @@
     <div class="contenedor-externo-hoja">
 
         <!-- Barra Superior Flotante para Acciones -->
-        <div class="no-imprimir" style="width: 100%; max-width: 20.2cm; margin: 0 auto 10px auto; display: flex; justify-content: space-between; align-items: center;">
+        <div class="no-imprimir"
+            style="width: 100%; max-width: 20.2cm; margin: 0 auto 10px auto; display: flex; justify-content: space-between; align-items: center;">
             <button class="btn btn-secondary btn-sm" onclick="window.location.href='../viewtecnico/tecnico.html'">
                 <i class="fa fa-arrow-left me-1"></i> Inicio Técnico
             </button>
@@ -133,19 +136,23 @@
                     <!-- LOGO Y WEB -->
                     <td style="width: 25%; vertical-align: top;">
                         <img src="../img/logo-SOS-Plagas.webp" alt="SOS Logo" style="max-width: 135px; height: auto;">
-                        <div style="font-size: 0.60rem; color: #0056b3; font-weight: bold; margin-top: 2px;">www.sosservicios.com.mx</div>
+                        <div style="font-size: 0.60rem; color: #0056b3; font-weight: bold; margin-top: 2px;">
+                            www.sosservicios.com.mx</div>
                     </td>
 
                     <!-- DATOS FISCALES SOS -->
                     <td style="width: 45%; text-align: center; vertical-align: top;">
                         <div class="fw-bold" style="font-size: 0.95rem; line-height: 1.1;">S.O.S. SERVICIOS</div>
-                        <div style="font-size: 0.65rem; line-height: 1.2;">Av. Pradera # 2716, Col. Parques del Sur</div>
+                        <div style="font-size: 0.65rem; line-height: 1.2;">Av. Pradera # 2716, Col. Parques del Sur
+                        </div>
                         <div style="font-size: 0.65rem; line-height: 1.2;">León, Gto. México &nbsp; C.P. 37536</div>
-                        <div style="font-size: 0.65rem; line-height: 1.2;">Tel. +52 477 273 19 07 / +52 477 363 95 30</div>
+                        <div style="font-size: 0.65rem; line-height: 1.2;">Tel. +52 477 273 19 07 / +52 477 363 95 30
+                        </div>
                         <div style="font-size: 0.65rem; line-height: 1.2;">No° Licencia Sanitaria 07-11A173</div>
                         <div style="font-size: 0.65rem; line-height: 1.2;">info@sosservicios.com.mx</div>
-                        
-                        <div style="background-color: #d9d9d9; border: 1px solid #000; font-weight: bold; font-size: 0.76rem; padding: 2px 4px; margin-top: 4px;">
+
+                        <div
+                            style="background-color: #d9d9d9; border: 1px solid #000; font-weight: bold; font-size: 0.76rem; padding: 2px 4px; margin-top: 4px;">
                             REPORTE DISPOSITIVOS DE LUZ
                         </div>
                     </td>
@@ -162,9 +169,11 @@
                         </div>
 
                         <!-- Matriz 2x3 de checkboxes del formato físico de Luz -->
-                        <table style="border: 1px solid #000; width: 100%; border-collapse: collapse; font-size: 0.62rem; line-height: 1.35; background: #fff;">
+                        <table
+                            style="border: 1px solid #000; width: 100%; border-collapse: collapse; font-size: 0.62rem; line-height: 1.35; background: #fff;">
                             <tr>
-                                <td style="padding: 2px 4px; border-right: 1px solid #000; border-bottom: 1px solid #000; width: 50%;">
+                                <td
+                                    style="padding: 2px 4px; border-right: 1px solid #000; border-bottom: 1px solid #000; width: 50%;">
                                     <span class="caja-check" id="chk-control-plagas"></span> Control de Plagas
                                 </td>
                                 <td style="padding: 2px 4px; border-bottom: 1px solid #000; width: 50%;">
@@ -172,7 +181,8 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td style="padding: 2px 4px; border-right: 1px solid #000; border-bottom: 1px solid #000;">
+                                <td
+                                    style="padding: 2px 4px; border-right: 1px solid #000; border-bottom: 1px solid #000;">
                                     <span class="caja-check" id="chk-monitoreo">X</span> Monitoreo
                                 </td>
                                 <td style="padding: 2px 4px; border-bottom: 1px solid #000;">
@@ -193,7 +203,8 @@
             </table>
 
             <!-- DATOS DEL CLIENTE -->
-            <table style="width: 100%; border-collapse: collapse; font-size: 0.62rem; line-height: 1.45; margin-bottom: 5px;">
+            <table
+                style="width: 100%; border-collapse: collapse; font-size: 0.62rem; line-height: 1.45; margin-bottom: 5px;">
                 <tr>
                     <td style="width: 65%; padding: 1px 0;">
                         <span>Nombre del Cliente:</span> <strong class="ms-1" id="rep-cliente">---</strong>
@@ -213,7 +224,8 @@
                 <tr>
                     <td style="padding: 1px 0;">
                         <span>Giro del Cliente:</span> <strong class="ms-1" id="rep-giro">---</strong>
-                        <span style="margin-left: 20px;">Ciudad:</span> <strong class="ms-1" id="rep-ciudad">---</strong>
+                        <span style="margin-left: 20px;">Ciudad:</span> <strong class="ms-1"
+                            id="rep-ciudad">---</strong>
                     </td>
                     <td style="padding: 1px 0;">
                         <span>Teléfono:</span> <strong class="ms-1" id="rep-telefono">---</strong>
@@ -240,7 +252,8 @@
                         <th style="width: 12%;">DOSIS</th>
                         <th style="width: 25%;">
                             <span class="me-2"><span class="caja-check" id="chk-prod-cebo"></span> Cebo</span>
-                            <span class="me-2"><span class="caja-check" id="chk-prod-placa">X</span> Placa de Goma</span>
+                            <span class="me-2"><span class="caja-check" id="chk-prod-placa">X</span> Placa de
+                                Goma</span>
                             <span><span class="caja-check" id="chk-prod-fero"></span> Feromonas</span>
                         </th>
                     </tr>
@@ -251,8 +264,12 @@
             </table>
 
             <!-- LEYENDA OFICIAL DE PLAGAS Y ABREVIATURAS -->
-            <div class="border border-dark p-1 mb-1 text-start" style="font-size: 0.54rem; background-color: #fff; line-height: 1.25;">
-                <strong>C/M-Cambio Material &nbsp; MD-Mosca Doméstica &nbsp; PM-Palomilla &nbsp; MA-Mosquito Aedes &nbsp; MC-Mosquito Culex &nbsp; MF-Mosca de la Fruta &nbsp; PL-Polilla &nbsp; MT-Mosca Metálica &nbsp; MDR-Mosca de Drenaje &nbsp; AB-Abeja &nbsp; AV-Avispa &nbsp; MV-Mosquito Verde &nbsp; H-Hormiga &nbsp; O-Otro</strong>
+            <div class="border border-dark p-1 mb-1 text-start"
+                style="font-size: 0.54rem; background-color: #fff; line-height: 1.25;">
+                <strong>C/M-Cambio Material &nbsp; MD-Mosca Doméstica &nbsp; PM-Palomilla &nbsp; MA-Mosquito Aedes
+                    &nbsp; MC-Mosquito Culex &nbsp; MF-Mosca de la Fruta &nbsp; PL-Polilla &nbsp; MT-Mosca Metálica
+                    &nbsp; MDR-Mosca de Drenaje &nbsp; AB-Abeja &nbsp; AV-Avispa &nbsp; MV-Mosquito Verde &nbsp;
+                    H-Hormiga &nbsp; O-Otro</strong>
             </div>
 
             <!-- TABLA PRINCIPAL: EQUIPOS Y TRAMPAS / PLAGAS -->
@@ -296,10 +313,12 @@
                 <tr>
                     <!-- ACCIONES Y OBSERVACIONES -->
                     <td style="width: 58%; vertical-align: top; padding: 0;">
-                        <div class="bg-gris py-1 px-2 border-bottom border-dark text-start fw-bold" style="font-size: 0.62rem;">
+                        <div class="bg-gris py-1 px-2 border-bottom border-dark text-start fw-bold"
+                            style="font-size: 0.62rem;">
                             ACCIONES Y OBSERVACIONES
                         </div>
-                        <div style="min-height: 52px; padding: 3px 5px; font-size: 0.62rem; white-space: pre-wrap; line-height: 1.25;" id="rep-acciones">
+                        <div style="min-height: 52px; padding: 3px 5px; font-size: 0.62rem; white-space: pre-wrap; line-height: 1.25;"
+                            id="rep-acciones">
                             NO OBSTRUIR O DAÑAR LAMPARAS YA QUE HAY CARGO
                         </div>
                     </td>
@@ -308,16 +327,19 @@
                         <!-- Costo del Servicio -->
                         <div class="fw-bold mb-1">
                             COSTO DEL SERVICIO: <span class="float-end text-primary" id="rep-costo">$0.00</span>
-                            <div style="font-size: 0.56rem; font-weight: normal;" id="rep-costo-letra">Importe con letra: (Cero pesos 00/100 M.N.)</div>
+                            <div style="font-size: 0.56rem; font-weight: normal;" id="rep-costo-letra">Importe con
+                                letra: (Cero pesos 00/100 M.N.)</div>
                         </div>
                         <!-- Pago Recibido en Sitio -->
                         <div class="border-top border-dark pt-1">
                             <div class="fw-bold">
                                 PAGO RECIBIDO: <span class="float-end text-success" id="rep-pago-recibido">$0.00</span>
-                                <div style="font-size: 0.56rem; font-weight: normal;" id="rep-pago-letra">Importe con letra: (Cero pesos 00/100 M.N.)</div>
+                                <div style="font-size: 0.56rem; font-weight: normal;" id="rep-pago-letra">Importe con
+                                    letra: (Cero pesos 00/100 M.N.)</div>
                             </div>
                             <div style="font-size: 0.58rem; margin-top: 2px;">
-                                <strong>TIPO / FORMA DE PAGO:</strong> <span class="fw-bold ms-1" id="rep-tipo-pago">Efectivo</span>
+                                <strong>TIPO / FORMA DE PAGO:</strong> <span class="fw-bold ms-1"
+                                    id="rep-tipo-pago">Efectivo</span>
                             </div>
                         </div>
                     </td>
@@ -325,10 +347,12 @@
                 <tr>
                     <!-- SEGUIMIENTO -->
                     <td style="vertical-align: top; padding: 0;">
-                        <div class="bg-gris py-1 px-2 border-bottom border-dark text-start fw-bold" style="font-size: 0.62rem;">
+                        <div class="bg-gris py-1 px-2 border-bottom border-dark text-start fw-bold"
+                            style="font-size: 0.62rem;">
                             SEGUIMIENTO
                         </div>
-                        <div style="min-height: 40px; padding: 3px 5px; font-size: 0.62rem; white-space: pre-wrap; line-height: 1.25;" id="rep-seguimiento">
+                        <div style="min-height: 40px; padding: 3px 5px; font-size: 0.62rem; white-space: pre-wrap; line-height: 1.25;"
+                            id="rep-seguimiento">
                             Revisión periódica de tubos de luz UV y reemplazo de placas adhesivas.
                         </div>
                     </td>
@@ -347,7 +371,8 @@
                         <div class="border-top border-dark pt-1 mt-1">
                             <div class="d-flex justify-content-between align-items-center">
                                 <strong style="font-size: 0.60rem;">PRÓXIMO SERVICIO:</strong>
-                                <span class="fw-bold text-primary" style="font-size: 0.72rem;" id="rep-proximo-servicio">Por programar</span>
+                                <span class="fw-bold text-primary" style="font-size: 0.72rem;"
+                                    id="rep-proximo-servicio">Por programar</span>
                             </div>
                         </div>
                     </td>
@@ -360,14 +385,16 @@
                     <!-- FIRMA CLIENTE -->
                     <td style="width: 50%; border: none; text-align: center; vertical-align: bottom; padding: 0 25px;">
                         <div style="height: 55px; display: flex; align-items: flex-end; justify-content: center;">
-                            <img id="img-firma-cliente" src="" alt="Firma Cliente" style="max-height: 55px; max-width: 90%; display: none;">
+                            <img id="img-firma-cliente" src="" alt="Firma Cliente"
+                                style="max-height: 55px; max-width: 90%; display: none;">
                         </div>
                         <div class="linea-firma" id="lbl-firma-cliente">NOMBRE Y FIRMA DEL CLIENTE</div>
                     </td>
                     <!-- FIRMA TÉCNICO -->
                     <td style="width: 50%; border: none; text-align: center; vertical-align: bottom; padding: 0 25px;">
                         <div style="height: 55px; display: flex; align-items: flex-end; justify-content: center;">
-                            <img id="img-firma-tecnico" src="" alt="Firma Técnico" style="max-height: 55px; max-width: 90%; display: none;">
+                            <img id="img-firma-tecnico" src="" alt="Firma Técnico"
+                                style="max-height: 55px; max-width: 90%; display: none;">
                         </div>
                         <div class="linea-firma" id="lbl-firma-tecnico">NOMBRE Y FIRMA TÉCNICO ESPECIALISTA</div>
                     </td>
@@ -377,8 +404,11 @@
         </div>
 
         <!-- BOTÓN INFERIOR FLOTANTE PARA FIRMA CON CLIENTE -->
-        <div class="no-imprimir text-center" style="position: sticky; bottom: 15px; width: 820px; margin: 15px auto; z-index: 99;" id="zona-boton-firmar">
-            <button id="btn-abrir-firma" class="btn btn-success btn-lg px-5 shadow-lg rounded-pill fw-bold" style="font-size: 1.05rem; border: 2px solid #fff;">
+        <div class="no-imprimir text-center"
+            style="position: sticky; bottom: 15px; width: 820px; margin: 15px auto; z-index: 99;"
+            id="zona-boton-firmar">
+            <button id="btn-abrir-firma" class="btn btn-success btn-lg px-5 shadow-lg rounded-pill fw-bold"
+                style="font-size: 1.05rem; border: 2px solid #fff;">
                 <i class="fas fa-pen me-2"></i> Firmar Reporte con Cliente
             </button>
         </div>
@@ -397,7 +427,8 @@
         </div>
 
         <!-- Área del Canvas de Firma -->
-        <div style="flex: 1; position: relative; margin: 10px; border: 2px dashed #198754; background: white; border-radius: 10px; min-height: 0;">
+        <div
+            style="flex: 1; position: relative; margin: 10px; border: 2px dashed #198754; background: white; border-radius: 10px; min-height: 0;">
             <canvas id="pizarra-firma" style="width: 100%; height: 100%; touch-action: none;"></canvas>
         </div>
 
@@ -896,22 +927,22 @@
                             elementoHoja.style.boxShadow = 'none';
 
                             const opciones = {
-                                margin:       [0.2, 0.3, 0.2, 0.3],
-                                filename:     `Reporte_Luz_${folio}.pdf`,
-                                image:        { type: 'jpeg', quality: 0.98 },
-                                html2canvas:  { 
-                                    scale: 2, 
+                                margin: [0.2, 0.3, 0.2, 0.3],
+                                filename: `Reporte_Luz_${folio}.pdf`,
+                                image: { type: 'jpeg', quality: 0.98 },
+                                html2canvas: {
+                                    scale: 2,
                                     useCORS: true,
                                     scrollX: 0,
                                     scrollY: 0,
                                     windowWidth: 1024
                                 },
-                                jsPDF:        { unit: 'cm', format: 'letter', orientation: 'portrait' }
+                                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
                             };
 
                             const pdfBase64 = await html2pdf().set(opciones).from(elementoHoja).output('datauristring');
                             elementoHoja.style.boxShadow = sombraOriginal;
-                            
+
                             await fetch(`${BASE_URL}/api/reportes/guardar-pdf`, {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },

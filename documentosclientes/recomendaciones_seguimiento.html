@@ -51,13 +51,11 @@
         .contenedor-lineas-rayadas {
             width: 100%;
             min-height: 440px;
-            background-image: repeating-linear-gradient(
-                to bottom,
-                transparent,
-                transparent 29px,
-                #222 29px,
-                #222 30px
-            );
+            background-image: repeating-linear-gradient(to bottom,
+                    transparent,
+                    transparent 29px,
+                    #222 29px,
+                    #222 30px);
             line-height: 30px;
             font-size: 0.88rem;
             color: #111;
@@ -152,20 +150,27 @@
                 <tr>
                     <td style="width: 25%; border: none; vertical-align: top; text-align: left;">
                         <img src="../img/logo-SOS-Plagas.webp" alt="Logo SOS" style="max-width: 135px; height: auto;">
-                        <div style="font-size: 0.60rem; color: #0056b3; font-weight: bold; margin-top: 2px;">www.sosservicios.com.mx</div>
+                        <div style="font-size: 0.60rem; color: #0056b3; font-weight: bold; margin-top: 2px;">
+                            www.sosservicios.com.mx</div>
                     </td>
                     <td style="width: 45%; border: none; vertical-align: top; text-align: center;">
-                        <div class="fw-bold" style="font-size: 0.95rem; line-height: 1.1; color: #000;">S.O.S. SERVICIOS</div>
-                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">Av. Pradera # 2716, Col. Parques del Sur</div>
-                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">León, Gto. México &nbsp; C.P. 37536</div>
-                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">Tel. +52 477 273 19 07 / +52 477 363 95 30</div>
-                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">No° Licencia Sanitaria 07-11A173</div>
+                        <div class="fw-bold" style="font-size: 0.95rem; line-height: 1.1; color: #000;">S.O.S. SERVICIOS
+                        </div>
+                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">Av. Pradera # 2716, Col. Parques
+                            del Sur</div>
+                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">León, Gto. México &nbsp; C.P.
+                            37536</div>
+                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">Tel. +52 477 273 19 07 / +52 477
+                            363 95 30</div>
+                        <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">No° Licencia Sanitaria 07-11A173
+                        </div>
                         <div style="font-size: 0.65rem; line-height: 1.2; color: #000;">info@sosservicios.com.mx</div>
                     </td>
                     <td style="width: 30%; border: none; vertical-align: top; padding-left: 16px;">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="fw-bold" style="font-size: 0.85rem;">FOLIO:</span>
-                            <span class="text-danger fw-bold" style="font-size: 0.95rem;" id="doc-folio-header">-----</span>
+                            <span class="text-danger fw-bold" style="font-size: 0.95rem;"
+                                id="doc-folio-header">-----</span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span style="font-size: 0.75rem;"><strong>fecha:</strong></span>
@@ -190,7 +195,8 @@
 
             <!-- CONTROL DE PLAGAS Y PLAGA -->
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="color-azul-sos fw-bold" style="font-size: 1rem; letter-spacing: 0.5px; white-space: nowrap;">
+                <span class="color-azul-sos fw-bold"
+                    style="font-size: 1rem; letter-spacing: 0.5px; white-space: nowrap;">
                     CONTROL DE PLAGAS
                 </span>
                 <div class="d-flex align-items-center" style="width: 60%; font-size: 0.85rem;">
@@ -201,7 +207,10 @@
 
             <!-- TEXTO DECLARATORIO -->
             <div class="text-center my-3 px-1" style="font-size: 0.82rem; font-weight: 500; line-height: 1.45;">
-                De acuerdo al reporte de servicio n° <span id="doc-folio" style="border-bottom: 1.5px solid #000; font-weight: bold; padding: 0 14px;"></span> se indican las siguientes recomendaciones a realizar a sabiendas que de no seguirse de forma puntual el éxito del tratamiento no puede garantizarse.
+                De acuerdo al reporte de servicio n° <span id="doc-folio"
+                    style="border-bottom: 1.5px solid #000; font-weight: bold; padding: 0 14px;"></span> se indican las
+                siguientes recomendaciones a realizar a sabiendas que de no seguirse de forma puntual el éxito del
+                tratamiento no puede garantizarse.
             </div>
 
             <!-- LÍNEAS RAYADAS CON EL TEXTO DE RECOMENDACIONES -->
@@ -225,7 +234,8 @@
             <!-- FIRMA DEL CLIENTE -->
             <div class="d-flex flex-column align-items-center">
                 <div style="height: 60px; display: flex; align-items: flex-end; margin-bottom: 2px;">
-                    <img id="img-firma-cliente" src="" alt="Firma" style="max-height: 55px; max-width: 210px; object-fit: contain; display: none;">
+                    <img id="img-firma-cliente" src="" alt="Firma"
+                        style="max-height: 55px; max-width: 210px; object-fit: contain; display: none;">
                 </div>
                 <div class="linea-firma">
                     Firma de cliente
@@ -244,7 +254,8 @@
 
     <!-- MENSAJE DE ÉXITO CUANDO YA ESTÁ FIRMADO -->
     <div class="container text-center mt-3 mb-4 no-imprimir" id="zona-firmado-ok" style="display: none;">
-        <div class="badge bg-success-subtle text-success border border-success-subtle fs-6 px-4 py-2 rounded-pill fw-bold">
+        <div
+            class="badge bg-success-subtle text-success border border-success-subtle fs-6 px-4 py-2 rounded-pill fw-bold">
             <i class="fas fa-check-circle me-1"></i> Reporte Firmado por el Cliente
         </div>
     </div>
@@ -254,13 +265,15 @@
         style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #f8f9fa; z-index: 9999; display: flex; flex-direction: column;">
 
         <!-- Encabezado del modal -->
-        <div class="p-2 bg-dark text-white d-flex justify-content-between align-items-center shadow" style="flex-shrink: 0;">
+        <div class="p-2 bg-dark text-white d-flex justify-content-between align-items-center shadow"
+            style="flex-shrink: 0;">
             <h6 class="m-0"><i class="fas fa-mobile-alt me-2"></i> Firma del Cliente (Gire para mayor comodidad)</h6>
             <button id="btn-cerrar-firma" class="btn btn-danger btn-sm">Cancelar</button>
         </div>
 
         <!-- Área del Canvas -->
-        <div style="flex: 1; position: relative; margin: 10px; border: 2px dashed #198754; background: white; border-radius: 10px; min-height: 0;">
+        <div
+            style="flex: 1; position: relative; margin: 10px; border: 2px dashed #198754; background: white; border-radius: 10px; min-height: 0;">
             <canvas id="pizarra-firma" style="width: 100%; height: 100%; touch-action: none;"></canvas>
         </div>
 
