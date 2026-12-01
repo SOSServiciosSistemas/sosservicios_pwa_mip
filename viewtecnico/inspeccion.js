@@ -343,6 +343,11 @@ async function guardarInspeccion(e) {
     const fechaProx = proxVisita === 'Si' ? document.getElementById('fecha-proxima').value : '';
     const montoCobrado = parseFloat(document.getElementById('monto-cobrado').value) || 0;
 
+    if (typeof confirmarMontoRecibido === 'function') {
+        const confirmado = await confirmarMontoRecibido('monto-cobrado');
+        if (!confirmado) return;
+    }
+
     // Plagas en texto legible para el documento de seguimiento
     const nombresPlagasTexto = Array.from(setPlagasEncontradas).map(id => {
         const found = CATALOGO_PLAGAS_INSPECCION.find(c => c.id === id);
