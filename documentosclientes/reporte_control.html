@@ -715,17 +715,17 @@
                     const tablaHTML = `
                         <table class="tabla-oficial mb-2" style="width: 100%; border-collapse: collapse;">
                             <thead>
-                                <tr class="bg-gris" style="font-size: 0.62rem;">
-                                    <th rowspan="2" style="width: 5%;">No.</th>
-                                    <th rowspan="2" style="width: 11%;">TIPO DE MATERIAL</th>
-                                    <th colspan="2" style="width: 17%;">ACTIVIDAD</th>
-                                    <th rowspan="2" style="width: 13%;">TIPO DE PLAGA</th>
-                                    <th rowspan="2" style="width: 7%;">CAPTURA</th>
-                                    <th rowspan="2" style="width: 47%;">OBSERVACIONES</th>
+                                <tr style="font-size: 0.62rem;">
+                                    <th rowspan="2" class="bg-gris" style="width: 5%;">No.</th>
+                                    <th rowspan="2" class="bg-gris" style="width: 11%;">TIPO DE MATERIAL</th>
+                                    <th colspan="2" class="bg-gris" style="width: 17%;">ACTIVIDAD</th>
+                                    <th rowspan="2" class="bg-gris" style="width: 13%;">TIPO DE PLAGA</th>
+                                    <th rowspan="2" class="bg-gris" style="width: 7%;">CAPTURA</th>
+                                    <th rowspan="2" class="bg-gris" style="width: 47%;">OBSERVACIONES</th>
                                 </tr>
-                                <tr class="bg-gris" style="font-size: 0.60rem;">
-                                    <th style="width: 9%;">%</th>
-                                    <th style="width: 8%;">CM</th>
+                                <tr style="font-size: 0.60rem;">
+                                    <th class="bg-gris" style="width: 9%;">%</th>
+                                    <th class="bg-gris" style="width: 8%;">CM</th>
                                 </tr>
                             </thead>
                             <tbody style="font-size: 0.62rem;">
@@ -847,30 +847,34 @@
 
                     // 2. Generar PDF y enviar al servidor si html2pdf está disponible
                     if (typeof html2pdf !== 'undefined') {
+                        const elementoHoja = document.getElementById('hoja-reporte');
+                        const sombraOriginal = elementoHoja.style.boxShadow;
+                        const marginOriginal = elementoHoja.style.margin;
+                        const widthOriginal = elementoHoja.style.width;
+                        const maxWidthOriginal = elementoHoja.style.maxWidth;
                         try {
                             if (zonaBotonFirmar) zonaBotonFirmar.style.display = 'none';
                             window.scrollTo(0, 0);
 
-                            const elementoHoja = document.getElementById('hoja-reporte');
-                            const sombraOriginal = elementoHoja.style.boxShadow;
                             elementoHoja.style.boxShadow = 'none';
+                            elementoHoja.style.margin = '0';
+                            elementoHoja.style.width = '100%';
+                            elementoHoja.style.maxWidth = '100%';
 
                             const opciones = {
-                                margin:       [0.2, 0.3, 0.2, 0.3],
+                                margin:       [0.3, 0.4, 0.3, 0.4],
                                 filename:     `Reporte_Control_${folio}.pdf`,
                                 image:        { type: 'jpeg', quality: 0.98 },
                                 html2canvas:  { 
                                     scale: 2, 
                                     useCORS: true,
                                     scrollX: 0,
-                                    scrollY: 0,
-                                    windowWidth: 1024
+                                    scrollY: 0
                                 },
                                 jsPDF:        { unit: 'cm', format: 'letter', orientation: 'portrait' }
                             };
 
                             const pdfBase64 = await html2pdf().set(opciones).from(elementoHoja).output('datauristring');
-                            elementoHoja.style.boxShadow = sombraOriginal;
                             
                             await fetch(`${BASE_URL}/api/reportes/guardar-pdf`, {
                                 method: 'POST',
@@ -880,6 +884,10 @@
                         } catch (errPdf) {
                             console.warn("Aviso al generar PDF en servidor:", errPdf);
                         } finally {
+                            elementoHoja.style.boxShadow = sombraOriginal;
+                            elementoHoja.style.margin = marginOriginal;
+                            elementoHoja.style.width = widthOriginal;
+                            elementoHoja.style.maxWidth = maxWidthOriginal;
                             if (zonaBotonFirmar) zonaBotonFirmar.style.display = 'block';
                         }
                     }

@@ -918,30 +918,34 @@
 
                     // 2. Generar PDF y enviar al servidor si html2pdf está disponible
                     if (typeof html2pdf !== 'undefined') {
+                        const elementoHoja = document.getElementById('hoja-reporte');
+                        const sombraOriginal = elementoHoja.style.boxShadow;
+                        const marginOriginal = elementoHoja.style.margin;
+                        const widthOriginal = elementoHoja.style.width;
+                        const maxWidthOriginal = elementoHoja.style.maxWidth;
                         try {
                             if (zonaBotonFirmar) zonaBotonFirmar.style.display = 'none';
                             window.scrollTo(0, 0);
 
-                            const elementoHoja = document.getElementById('hoja-reporte');
-                            const sombraOriginal = elementoHoja.style.boxShadow;
                             elementoHoja.style.boxShadow = 'none';
+                            elementoHoja.style.margin = '0';
+                            elementoHoja.style.width = '100%';
+                            elementoHoja.style.maxWidth = '100%';
 
                             const opciones = {
-                                margin: [0.2, 0.3, 0.2, 0.3],
+                                margin: [0.3, 0.4, 0.3, 0.4],
                                 filename: `Reporte_Luz_${folio}.pdf`,
                                 image: { type: 'jpeg', quality: 0.98 },
                                 html2canvas: {
                                     scale: 2,
                                     useCORS: true,
                                     scrollX: 0,
-                                    scrollY: 0,
-                                    windowWidth: 1024
+                                    scrollY: 0
                                 },
                                 jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
                             };
 
                             const pdfBase64 = await html2pdf().set(opciones).from(elementoHoja).output('datauristring');
-                            elementoHoja.style.boxShadow = sombraOriginal;
 
                             await fetch(`${BASE_URL}/api/reportes/guardar-pdf`, {
                                 method: 'POST',
@@ -951,6 +955,10 @@
                         } catch (errPdf) {
                             console.warn("Aviso al generar PDF en servidor:", errPdf);
                         } finally {
+                            elementoHoja.style.boxShadow = sombraOriginal;
+                            elementoHoja.style.margin = marginOriginal;
+                            elementoHoja.style.width = widthOriginal;
+                            elementoHoja.style.maxWidth = maxWidthOriginal;
                             if (zonaBotonFirmar) zonaBotonFirmar.style.display = 'block';
                         }
                     }
