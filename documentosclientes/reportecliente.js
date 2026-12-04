@@ -98,16 +98,31 @@ async function cargarDatosReporte(id) {
             document.getElementById('rep-contacto').innerText = (orden.persona_contacto || orden.nombre_cliente || 'N/A').toUpperCase();
             document.getElementById('rep-hora-ent').innerText = formatHora(orden.hora_llegada);
             document.getElementById('rep-hora-sal').innerText = formatHora(orden.hora_salida);
+            const jsonDetalles = orden.detalles_completos || {};
             document.getElementById('rep-nombre-tecnico').innerText = orden.nombre_tecnico;
             const elLineaCliente = document.getElementById('linea-firma-cliente');
             if (elLineaCliente) {
                 elLineaCliente.innerText = orden.persona_contacto || orden.nombre_cliente || '';
             }
-            if (orden.firma_tecnico) {
+            const firmaTecnico = jsonDetalles.firma_inspector || orden.firma_tecnico;
+            if (firmaTecnico) {
                 const imgFirmaTecnico = document.getElementById('img-firma-tecnico');
                 if (imgFirmaTecnico) {
-                    imgFirmaTecnico.src = orden.firma_tecnico;
+                    imgFirmaTecnico.src = firmaTecnico;
                     imgFirmaTecnico.style.display = 'block';
+                }
+            }
+            if (jsonDetalles.firma_cliente) {
+                const imgFirmaCliente = document.getElementById('img-firma-cliente');
+                if (imgFirmaCliente) {
+                    imgFirmaCliente.src = jsonDetalles.firma_cliente;
+                    imgFirmaCliente.style.display = 'block';
+                }
+                const btnAbrirFirma = document.getElementById('btn-abrir-firma');
+                if (btnAbrirFirma) {
+                    btnAbrirFirma.innerHTML = `<i class="fas fa-check-circle me-2"></i> Reporte Firmado (Modificar)`;
+                    btnAbrirFirma.classList.remove('btn-success');
+                    btnAbrirFirma.classList.add('btn-outline-success');
                 }
             }
 
@@ -146,7 +161,6 @@ async function cargarDatosReporte(id) {
             // ==========================================================
             // LLENADO DINÁMICO DE ÁREAS TRATADAS Y DETALLES JSON
             // ==========================================================
-            const jsonDetalles = orden.detalles_completos || {};
             const tablaAreas = jsonDetalles.tabla_areas || jsonDetalles.areas || [];
             const tbodyAreas = document.getElementById('rep-tabla-areas');
             tbodyAreas.innerHTML = '';
@@ -281,6 +295,26 @@ async function cargarDatosReporte(id) {
     }
 }
 
+function obtenerOpcionesPDF() {
+    return {
+        margin: [0, 0.4, 0, 0.4],
+        filename: `Reporte_${idOrden || 'Servicio'}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+    };
+}
+
+window.descargarPDF = async function() {
+    const elementoHoja = document.getElementById('documento-reporte');
+    if (!elementoHoja || typeof html2pdf === 'undefined') {
+        window.print();
+        return;
+    }
+    window.scrollTo(0, 0);
+    await html2pdf().set(obtenerOpcionesPDF()).from(elementoHoja).save();
+};
+
 // 4. Función para guardar firma, generar PDF y enviar al Backend
 async function generarPDF() {
     if (signaturePad.isEmpty()) {
@@ -315,13 +349,7 @@ async function generarPDF() {
         // D. Opciones de PDF
         const elementoHoja = document.getElementById('documento-reporte');
         window.scrollTo(0, 0);
-        const opciones = {
-            margin:       [0, 0.4, 0, 0.4], // [0 Arriba, 0.4 Derecha, 0 Abajo, 0.4 Izquierda]
-            filename:     `Reporte_${idOrden}.pdf`,
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2 },
-            jsPDF:        { unit: 'cm', format: 'letter', orientation: 'portrait' }
-        };
+        const opciones = obtenerOpcionesPDF();
 
         try {
             const pdfBase64 = await html2pdf().set(opciones).from(elementoHoja).output('datauristring');
@@ -329,7 +357,7 @@ async function generarPDF() {
             const respuesta = await fetch(BASE_URL + '/api/reportes/guardar-pdf', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ folio: idOrden, pdfBase64: pdfBase64 })
+                body: JSON.stringify({ folio: idOrden, pdfBase64: pdfBase64, firma_cliente: imagenFirma })
             });
 
             const datos = await respuesta.json();

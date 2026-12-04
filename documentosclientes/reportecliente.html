@@ -114,6 +114,16 @@
 
 <body>
 
+    <!-- Barra Superior de Acciones (Oculta al imprimir / exportar PDF) -->
+    <div class="no-imprimir d-flex flex-wrap justify-content-end gap-2 mb-2" style="width: 100%; max-width: 20.5cm; margin: 0 auto;">
+        <button type="button" class="btn btn-primary btn-sm fw-bold shadow-sm" onclick="window.print()">
+            <i class="fas fa-print me-1"></i> Imprimir Reporte
+        </button>
+        <button type="button" class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="descargarPDF()">
+            <i class="fas fa-file-pdf me-1"></i> Descargar PDF
+        </button>
+    </div>
+
     <!-- EL DOCUMENTO PDF (Formato Oficial SOS) -->
     <div class="hoja-impresion" id="documento-reporte">
 
@@ -354,7 +364,7 @@
     </div>
 
     <!-- Referenciamos config.js un nivel arriba -->
-    <script src="../config.js?v=33"></script>
-    <script src="reportecliente.js?v=33"></script>
+    <script src="../config.js?v=43"></script>
+    <script src="reportecliente.js?v=43"></script>
 </body>
 </html>
