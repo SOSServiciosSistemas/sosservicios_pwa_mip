@@ -1052,7 +1052,7 @@ window.cargarHistorial = async function() {
                             </div>
                         `;
                     } else {
-                        botonesAccion = `<br><a class="btn btn-sm btn-outline-info fw-bold mt-2" href="../documentosclientes/reportecliente.html?folio=${orden.id_orden}" target="_blank">📄 Ver Reporte</a>`;
+                        botonesAccion = `<br><a class="btn btn-sm btn-outline-info fw-bold mt-2" href="../documentosclientes/reportecliente.html?folio=${orden.id_orden}&modo=consulta" target="_blank">📄 Ver Reporte</a>`;
                     }
                 } else {
                     botonesAccion = `<br><button class="btn btn-sm btn-outline-secondary fw-bold mt-2" onclick="abrirModalEditarOrden(${orden.id_orden})">✏️ Editar Datos</button>`;

@@ -1,10 +1,15 @@
 const urlParams = new URLSearchParams(window.location.search);
 const idOrden = urlParams.get('folio');
+const modoConsulta = urlParams.get('modo') === 'consulta' || ['Mesa_Control', 'Admin', 'Administrador'].includes(localStorage.getItem('rolUsuario'));
 
 // Variable global para la firma
 let signaturePad;
 
 document.addEventListener('DOMContentLoaded', async () => {
+    const zonaBotonFirmar = document.getElementById('zona-boton-firmar');
+    if (modoConsulta && zonaBotonFirmar) {
+        zonaBotonFirmar.style.display = 'none';
+    }
     // Inicializa el lienzo de firma (apuntando al canvas del modal)
     const canvas = document.getElementById('pizarra-firma');
     signaturePad = new SignaturePad(canvas, { 
@@ -318,7 +323,7 @@ window.descargarPDF = async function() {
 // 4. Función para guardar firma, generar PDF y enviar al Backend
 async function generarPDF() {
     if (signaturePad.isEmpty()) {
-        alert("El cliente debe firmar el documento antes de guardar.");
+        alert("El cliente debe firmar el documento antes de guardar."); 
         return;
     }
 
