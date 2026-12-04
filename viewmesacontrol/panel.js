@@ -219,16 +219,38 @@ document.addEventListener('DOMContentLoaded', async () => {
             const cajaAcciones = document.getElementById('caja-acciones-servicio');
             const cajaBloqueo = document.getElementById('caja-bloqueo-completado');
             const btnEditar = document.getElementById('btn-editar-datos');
+            const contenedorVerReporte = document.getElementById('do-contenedor-ver-reporte');
 
             if (estatusActual === 'Completado') {
                 cajaAcciones.style.display = 'none';
                 btnEditar.style.display = 'none'; 
                 cajaBloqueo.style.display = 'block';
                 badgeEstatus.className = 'badge fs-6 px-3 py-2 bg-success'; 
+                if (contenedorVerReporte) {
+                    if (tipoServicio) {
+                        contenedorVerReporte.innerHTML = generarBotonesReporte(idOrden, tipoServicio, subtipo, true);
+                    } else {
+                        contenedorVerReporte.innerHTML = '<div class="text-center text-muted small">Cargando botón de reporte...</div>';
+                        fetch(BASE_URL + `/api/orden/${idOrden}`)
+                            .then(r => r.json())
+                            .then(data => {
+                                if (data.exito && data.orden) {
+                                    const o = data.orden;
+                                    contenedorVerReporte.innerHTML = generarBotonesReporte(idOrden, o.tipo_servicio, o.subtipo_monitoreo || o.subtipo_servicio, true);
+                                } else {
+                                    contenedorVerReporte.innerHTML = generarBotonesReporte(idOrden, '', '', true);
+                                }
+                            })
+                            .catch(() => {
+                                contenedorVerReporte.innerHTML = generarBotonesReporte(idOrden, '', '', true);
+                            });
+                    }
+                }
             } else {
                 cajaAcciones.style.display = 'block';
                 btnEditar.style.display = 'inline-block';
                 cajaBloqueo.style.display = 'none';
+                if (contenedorVerReporte) contenedorVerReporte.innerHTML = '';
 
                 const btnConfirmar = document.getElementById('btn-accion-confirmar');
                 if (estatusActual === 'Confirmado') {
@@ -977,6 +999,43 @@ window.retirarConfirmacion = function() {
     if (estaSeguro) cambiarEstatusOrden('Pendiente');
 };
 
+function generarBotonesReporte(idOrden, tipoServicio, subtipo, enModal = false) {
+    const tipoServ = (tipoServicio || '').toLowerCase();
+    const sub = subtipo || '';
+    const claseBtn = enModal ? 'btn fw-bold shadow-sm' : 'btn btn-sm fw-bold';
+    const wrapClass = enModal ? 'd-grid gap-2' : 'mt-2';
+
+    if (tipoServ === 'monitoreo') {
+        if (sub === 'Luz') {
+            return `<div class="${wrapClass}"><a class="${claseBtn} ${enModal ? 'btn-info text-dark' : 'btn-outline-info'}" href="../documentosclientes/reporte_luz.html?folio=${idOrden}" target="_blank">💡 ${enModal ? 'Ver Reporte de Luz' : 'Reporte de Luz'}</a></div>`;
+        }
+        return `<div class="${wrapClass}"><a class="${claseBtn} ${enModal ? 'btn-primary' : 'btn-outline-primary'}" href="../documentosclientes/reporte_control.html?folio=${idOrden}" target="_blank">📋 ${enModal ? 'Ver Reporte de Control' : 'Reporte de Control'}</a></div>`;
+    }
+
+    if (tipoServ === 'inspección' && sub === 'Analisis_Riesgos') {
+        return `<div class="${wrapClass}"><a class="${claseBtn} ${enModal ? 'btn-warning text-dark' : 'btn-outline-warning text-dark'}" href="../documentosclientes/analisis_riesgos.html?folio=${idOrden}" target="_blank">⚠️ ${enModal ? 'Ver Análisis de Riesgos' : 'Análisis de Riesgos'}</a></div>`;
+    }
+
+    if (tipoServ === 'inspección' || tipoServ === 'diagnóstico') {
+        if (enModal) {
+            return `
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary fw-bold shadow-sm" href="../documentosclientes/inspeccion_diagnostico.html?folio=${idOrden}" target="_blank" title="Diagnóstico y Presupuesto">📋 Ver Diagnóstico</a>
+                    <a class="btn btn-success fw-bold shadow-sm" href="../documentosclientes/recomendaciones_seguimiento.html?folio=${idOrden}" target="_blank" title="Recomendaciones y Seguimiento">📄 Ver Seguimiento</a>
+                </div>
+            `;
+        }
+        return `
+            <div class="btn-group mt-2">
+                <a class="btn btn-sm btn-outline-primary fw-bold" href="../documentosclientes/inspeccion_diagnostico.html?folio=${idOrden}" target="_blank" title="Diagnóstico y Presupuesto">📋 Diagnóstico</a>
+                <a class="btn btn-sm btn-outline-success fw-bold" href="../documentosclientes/recomendaciones_seguimiento.html?folio=${idOrden}" target="_blank" title="Recomendaciones y Seguimiento">📄 Seguimiento</a>
+            </div>
+        `;
+    }
+
+    return `<div class="${wrapClass}"><a class="${claseBtn} ${enModal ? 'btn-info text-dark' : 'btn-outline-info'}" href="../documentosclientes/reportecliente.html?folio=${idOrden}&modo=consulta" target="_blank">📄 Ver Reporte</a></div>`;
+}
+
 // ================= LÓGICA DEL HISTORIAL DE SERVICIOS =================
 window.cargarHistorial = async function() {
     const tbody = document.getElementById('tbody-historial');
@@ -1021,39 +1080,10 @@ window.cargarHistorial = async function() {
                 }
 
                 let botonesAccion = '';
-                const tipoServ = (orden.tipo_servicio || '').toLowerCase();
                 const subtipo = (orden.subtipo_monitoreo || orden.subtipo_servicio || '');
 
                 if (orden.estatus === 'Completado') {
-                    if (tipoServ === 'monitoreo') {
-                        if (subtipo === 'Luz') {
-                            botonesAccion = `<br><a class="btn btn-sm btn-outline-info fw-bold mt-2" href="../documentosclientes/reporte_luz.html?folio=${orden.id_orden}" target="_blank">💡 Reporte de Luz</a>`;
-                        } else {
-                            botonesAccion = `<br><a class="btn btn-sm btn-outline-primary fw-bold mt-2" href="../documentosclientes/reporte_control.html?folio=${orden.id_orden}" target="_blank">📋 Reporte de Control</a>`;
-                        }
-                    } else if (tipoServ === 'inspección') {
-                        if (subtipo === 'Analisis_Riesgos') {
-                            botonesAccion = `<br><a class="btn btn-sm btn-outline-warning text-dark fw-bold mt-2" href="../documentosclientes/analisis_riesgos.html?folio=${orden.id_orden}" target="_blank">⚠️ Análisis de Riesgos</a>`;
-                        } else {
-                            botonesAccion = `
-                                <br>
-                                <div class="btn-group mt-2">
-                                    <a class="btn btn-sm btn-outline-primary fw-bold" href="../documentosclientes/inspeccion_diagnostico.html?folio=${orden.id_orden}" target="_blank" title="Diagnóstico y Presupuesto">📋 Diagnóstico</a>
-                                    <a class="btn btn-sm btn-outline-success fw-bold" href="../documentosclientes/recomendaciones_seguimiento.html?folio=${orden.id_orden}" target="_blank" title="Recomendaciones y Seguimiento">📄 Seguimiento</a>
-                                </div>
-                            `;
-                        }
-                    } else if (tipoServ === 'diagnóstico') {
-                        botonesAccion = `
-                            <br>
-                            <div class="btn-group mt-2">
-                                <a class="btn btn-sm btn-outline-primary fw-bold" href="../documentosclientes/inspeccion_diagnostico.html?folio=${orden.id_orden}" target="_blank" title="Diagnóstico y Presupuesto">📋 Diagnóstico</a>
-                                <a class="btn btn-sm btn-outline-success fw-bold" href="../documentosclientes/recomendaciones_seguimiento.html?folio=${orden.id_orden}" target="_blank" title="Recomendaciones y Seguimiento">📄 Seguimiento</a>
-                            </div>
-                        `;
-                    } else {
-                        botonesAccion = `<br><a class="btn btn-sm btn-outline-info fw-bold mt-2" href="../documentosclientes/reportecliente.html?folio=${orden.id_orden}&modo=consulta" target="_blank">📄 Ver Reporte</a>`;
-                    }
+                    botonesAccion = generarBotonesReporte(orden.id_orden, orden.tipo_servicio, subtipo, false);
                 } else {
                     botonesAccion = `<br><button class="btn btn-sm btn-outline-secondary fw-bold mt-2" onclick="abrirModalEditarOrden(${orden.id_orden})">✏️ Editar Datos</button>`;
                 }
