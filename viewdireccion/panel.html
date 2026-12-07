@@ -1,17 +1,262 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Dirección - SOS Servicios</title>
     <link rel="icon" href="../img/logo-SOS-Plagas.webp" type="image/webp">
+    <link rel="manifest" href="../manifest.json">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="panel.css?v=46">
 </head>
-<body class="bg-light">
-    <div class="container mt-5 text-center">
-        <h1>Bienvenido al Panel de Dirección</h1>
-        <p class="text-muted">Esta vista está en construcción.</p>
-        <a href="../index.html" class="btn btn-primary mt-3">Volver al inicio</a>
+
+<body>
+
+    <!-- Barra de Navegación Superior -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-3 no-imprimir">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <img src="../img/logo-SOS-Plagas.webp" alt="SOS" style="height: 28px; width: auto; background: #fff; border-radius: 4px; padding: 2px;">
+                <span>Dirección | SOS Servicios</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-3 ms-auto">
+                <span class="text-light small d-none d-sm-inline" id="nombre-usuario-nav">Hola, Dirección</span>
+                <button class="btn btn-outline-light btn-sm fw-semibold" id="btn-cerrar-sesion">
+                    <i class="fas fa-sign-out-alt me-1"></i>Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-3 px-lg-4 pb-5">
+
+        <!-- Pestañas de Navegación (preparado para crecer con nuevos módulos) -->
+        <ul class="nav nav-tabs mb-3 no-imprimir" id="direccionTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold" id="mes-tab" data-bs-toggle="tab" data-bs-target="#tab-mes" type="button" role="tab">
+                    📊 Reporte Mensual (MES)
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="direccionTabsContent">
+            <div class="tab-pane fade show active" id="tab-mes" role="tabpanel">
+
+                <!-- Barra de Filtros y Acciones -->
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body py-2 px-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <h5 class="mb-0 fw-bold text-dark" id="titulo-periodo-activo">Reporte Mensual de Ventas y Cobranza</h5>
+                                <small class="text-muted">Datos en tiempo real sincronizados desde órdenes de trabajo y pagos</small>
+                            </div>
+
+                            <div class="d-flex flex-wrap align-items-center gap-2 no-imprimir">
+                                <div>
+                                    <select id="filtro-mes" class="form-select form-select-sm fw-semibold" aria-label="Mes">
+                                        <option value="1">Enero</option>
+                                        <option value="2">Febrero</option>
+                                        <option value="3">Marzo</option>
+                                        <option value="4">Abril</option>
+                                        <option value="5">Mayo</option>
+                                        <option value="6">Junio</option>
+                                        <option value="7">Julio</option>
+                                        <option value="8">Agosto</option>
+                                        <option value="9">Septiembre</option>
+                                        <option value="10">Octubre</option>
+                                        <option value="11">Noviembre</option>
+                                        <option value="12">Diciembre</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <select id="filtro-anio" class="form-select form-select-sm fw-semibold" aria-label="Año">
+                                        <!-- Se llena dinámicamente -->
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <select id="filtro-alcance" class="form-select form-select-sm" aria-label="Alcance de servicios">
+                                        <option value="false">Solo servicios completados</option>
+                                        <option value="true">Incluir programados del mes</option>
+                                    </select>
+                                </div>
+
+                                <button class="btn btn-primary btn-sm fw-bold" id="btn-actualizar-reporte">
+                                    <i class="fas fa-sync-alt me-1"></i>Actualizar
+                                </button>
+
+                                <button class="btn btn-outline-secondary btn-sm fw-bold" onclick="window.print()">
+                                    <i class="fas fa-print me-1"></i>Imprimir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerta de error si aplica -->
+                <div id="alerta-error-direccion" class="alert alert-danger d-none shadow-sm" role="alert"></div>
+
+                <!-- BLOQUE SUPERIOR: Tabla de Servicios + Cartera Histórica -->
+                <div class="row g-3 mb-4 align-items-stretch">
+                    <!-- Tabla Principal de Servicios (CANTIDAD, SERVICIO, VENTA, PAGO, SALDO) -->
+                    <div class="col-12 col-xl-8">
+                        <div class="excel-card h-100 d-flex flex-column justify-content-between">
+                            <div class="table-responsive">
+                                <table class="table table-bordered mb-0 tabla-excel">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="width: 95px;">Cantidad</th>
+                                            <th>Servicio</th>
+                                            <th class="text-end" style="width: 140px;">Venta</th>
+                                            <th class="text-end" style="width: 140px;">Pago</th>
+                                            <th class="text-end" style="width: 140px;">Saldo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-resumen-servicios">
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                <span class="spinner-border spinner-border-sm me-2"></span>Cargando resumen del mes...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="fila-totales">
+                                            <td class="text-center text-tabular" id="total-cantidad">0</td>
+                                            <td>TOTALES</td>
+                                            <td class="text-end text-tabular" id="total-venta">$ 0.00</td>
+                                            <td class="text-end text-tabular" id="total-pago">$ 0.00</td>
+                                            <td class="text-end text-tabular" id="total-saldo">$ 0.00</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                            <!-- Sub-barra: Cobranza Esperada (90%) y Cobranza Efectiva (%) -->
+                            <div class="kpi-cobranza-bar p-3">
+                                <div class="row g-3 align-items-center">
+                                    <div class="col-12 col-md-6 d-flex justify-content-between align-items-center border-end-md pe-md-3">
+                                        <span class="fw-bold fst-italic text-secondary small text-uppercase">Cobranza Esperada (90%)</span>
+                                        <span class="fs-5 fw-bolder text-dark text-tabular" id="kpi-cobranza-esperada">$ 0.00</span>
+                                    </div>
+                                    <div class="col-12 col-md-6 d-flex justify-content-between align-items-center ps-md-3">
+                                        <span class="fw-bold fst-italic text-secondary small text-uppercase">Cobranza Efectiva</span>
+                                        <span class="badge bg-success fs-5 px-3 py-2 text-tabular" id="kpi-cobranza-efectiva">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloque Derecho: SALDO ANT / ABONO / SALDO ACTUAL -->
+                    <div class="col-12 col-xl-4">
+                        <div class="excel-card h-100 d-flex flex-column">
+                            <div class="table-responsive flex-grow-1 d-flex flex-column">
+                                <table class="table table-bordered mb-0 tabla-excel flex-grow-1">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center cartera-header-ant">Saldo Ant</th>
+                                            <th class="text-center cartera-header-abono">Abono</th>
+                                            <th class="text-center cartera-header-actual">Saldo Actual</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="height: 180px;">
+                                            <td class="text-center fw-bold fs-5 text-tabular bg-white" id="kpi-saldo-ant">$ 0.00</td>
+                                            <td class="text-center fw-bold fs-5 text-tabular bg-white text-success" id="kpi-abono">$ 0.00</td>
+                                            <td class="text-center fw-bolder fs-4 text-tabular cartera-saldo-actual-box" id="kpi-saldo-actual">$ 0.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="bg-light border-top p-2 px-3 small text-muted text-center" id="detalle-formula-cartera">
+                                Saldo Ant. - Abono + Saldo del Mes = Saldo Actual
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE INFERIOR: Dos listas lado a lado (COBRANZA | SALDO ACTUAL) -->
+                <div class="row g-3">
+                    <!-- Lista COBRANZA -->
+                    <div class="col-12 col-lg-6">
+                        <div class="excel-card h-100 d-flex flex-column">
+                            <div class="p-3 bg-white border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="titulo-lista-excel">COBRANZA</span>
+                                    <span class="badge bg-success rounded-pill" id="count-cobranza">0</span>
+                                </div>
+                                <input type="text" id="buscar-cobranza" class="form-control form-control-sm no-imprimir" placeholder="🔍 Filtrar cliente..." style="max-width: 220px;">
+                            </div>
+
+                            <div class="table-responsive lista-scroll flex-grow-1">
+                                <table class="table table-hover table-sm mb-0 align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th class="ps-3 py-2">NOMBRE</th>
+                                            <th class="text-end pe-3 py-2" style="width: 150px;">PAGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-cobranza">
+                                        <tr>
+                                            <td colspan="2" class="text-center text-muted py-4">Cargando...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="bg-light border-top p-2 px-3 d-flex justify-content-between align-items-center fw-bold">
+                                <span class="small text-uppercase text-secondary">Total Cobranza del Mes</span>
+                                <span class="text-success fs-6 text-tabular" id="total-lista-cobranza">$ 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista SALDO ACTUAL -->
+                    <div class="col-12 col-lg-6">
+                        <div class="excel-card h-100 d-flex flex-column">
+                            <div class="p-3 bg-white border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="titulo-lista-excel">SALDO ACTUAL</span>
+                                    <span class="badge bg-warning text-dark rounded-pill" id="count-saldo">0</span>
+                                </div>
+                                <input type="text" id="buscar-saldo" class="form-control form-control-sm no-imprimir" placeholder="🔍 Filtrar cliente..." style="max-width: 220px;">
+                            </div>
+
+                            <div class="table-responsive lista-scroll flex-grow-1">
+                                <table class="table table-hover table-sm mb-0 align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th class="ps-3 py-2">NOMBRE</th>
+                                            <th class="text-end pe-3 py-2" style="width: 150px;">SALDO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-saldo-actual">
+                                        <tr>
+                                            <td colspan="2" class="text-center text-muted py-4">Cargando...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="bg-light border-top p-2 px-3 d-flex justify-content-between align-items-center fw-bold">
+                                <span class="small text-uppercase text-secondary">Total Saldo Actual</span>
+                                <span class="text-dark fs-6 text-tabular" id="total-lista-saldo">$ 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../config.js?v=46"></script>
+    <script src="panel.js?v=46"></script>
 </body>
+
 </html>

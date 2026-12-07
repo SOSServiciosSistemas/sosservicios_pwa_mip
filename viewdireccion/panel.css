@@ -1,0 +1,117 @@
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.excel-card {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.tabla-excel th,
+.tabla-excel td {
+    border-color: #cbd5e1 !important;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.tabla-excel thead th {
+    background-color: #70ad47;
+    color: #0f172a;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid #3f6212 !important;
+}
+
+.celda-cantidad {
+    background-color: #548235 !important;
+    color: #ffffff !important;
+    font-weight: 800;
+    text-align: center;
+    width: 95px;
+}
+
+.fila-totales td {
+    background-color: #f8fafc !important;
+    font-weight: 800;
+    border-top: 2px solid #334155 !important;
+    border-bottom: 2px solid #334155 !important;
+}
+
+.cartera-header-ant {
+    background-color: #a9d08e;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.cartera-header-abono {
+    background-color: #a9d08e;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.cartera-header-actual {
+    background-color: #92d050;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.cartera-saldo-actual-box {
+    background-color: #ffd966 !important;
+    color: #0f172a;
+}
+
+.kpi-cobranza-bar {
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.lista-scroll {
+    max-height: 430px;
+    overflow-y: auto;
+}
+
+.lista-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid #475569 !important;
+}
+
+.titulo-lista-excel {
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #0f172a;
+}
+
+.text-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+
+    .no-imprimir {
+        display: none !important;
+    }
+
+    .lista-scroll {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .excel-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}
