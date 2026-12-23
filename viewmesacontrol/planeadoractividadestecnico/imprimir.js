@@ -76,9 +76,9 @@ async function cargarDatosImpresion(idBitacora) {
                         <tr class="fila-alta">
                             <td class="celda-centrada">${r.orden}</td>
                             <td>${r.descripcion}</td>
-                            <td class="celda-monto">${r.costo > 0 ? '$'+r.costo.toFixed(2) : '$-'}</td>
-                            <td class="celda-monto">${r.ingreso > 0 ? '$'+r.ingreso.toFixed(2) : '$-'}</td>
-                            <td class="celda-monto">${r.gasto > 0 ? '$'+r.gasto.toFixed(2) : '$-'}</td>
+                            <td class="celda-monto">${r.costo > 0 ? formatearMoneda(r.costo) : '$-'}</td>
+                            <td class="celda-monto">${r.ingreso > 0 ? formatearMoneda(r.ingreso) : '$-'}</td>
+                            <td class="celda-monto">${r.gasto > 0 ? formatearMoneda(r.gasto) : '$-'}</td>
                         </tr>`;
                 } else {
                     htmlFilas += `<tr class="fila-alta"><td></td><td></td><td></td><td></td><td></td></tr>`;
@@ -87,10 +87,10 @@ async function cargarDatosImpresion(idBitacora) {
             tbody.innerHTML = htmlFilas;
 
             // 4. Imprime Totales
-            document.getElementById('lbl-tot-costo').innerText = `$${sCosto.toFixed(2)}`;
-            document.getElementById('lbl-tot-ingreso').innerText = `$${sIngreso.toFixed(2)}`;
-            document.getElementById('lbl-tot-gasto').innerText = `$${sGasto.toFixed(2)}`;
-            document.getElementById('lbl-total-recibido').innerText = `$${b.total_efectivo_entregado || (sIngreso - sGasto).toFixed(2)}`;
+            document.getElementById('lbl-tot-costo').innerText = formatearMoneda(sCosto);
+            document.getElementById('lbl-tot-ingreso').innerText = formatearMoneda(sIngreso);
+            document.getElementById('lbl-tot-gasto').innerText = formatearMoneda(sGasto);
+            document.getElementById('lbl-total-recibido').innerText = formatearMoneda(b.total_efectivo_entregado || (sIngreso - sGasto));
 
             // 5. Inyecta la consolidación de Químicos
             const tbodyProductos = document.getElementById('tabla-productos');

@@ -1197,7 +1197,7 @@ function filtrarRutasAdmin() {
             }
         }
 
-        const efectivo = b.total_efectivo_entregado ? `$${parseFloat(b.total_efectivo_entregado).toFixed(2)}` : '<span class="text-muted small">Pendiente</span>';
+        const efectivo = b.total_efectivo_entregado ? formatearMoneda(b.total_efectivo_entregado) : '<span class="text-muted small">Pendiente</span>';
 
         let badgeEstatus = '';
         if (b.estatus === 'En_Ruta') {

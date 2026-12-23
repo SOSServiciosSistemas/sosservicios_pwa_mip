@@ -47,7 +47,8 @@
         }
 
         if (typeof bootstrap === 'undefined' || !bootstrap.Modal) {
-            const ok = window.confirm(`Has llenado que recibes $${monto.toFixed(2)} ¿Es correcto?`);
+            const montoTxt = typeof formatearMoneda === 'function' ? formatearMoneda(monto) : `$${monto.toFixed(2)}`;
+            const ok = window.confirm(`Has llenado que recibes ${montoTxt} ¿Es correcto?`);
             if (!ok && input) {
                 input.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 setTimeout(() => { input.focus(); input.select && input.select(); }, 150);
@@ -63,7 +64,7 @@
         const btnEditar = document.getElementById('btn-cobro-editar');
 
         if (lblMonto) {
-            lblMonto.innerText = `$${monto.toFixed(2)}`;
+            lblMonto.innerText = typeof formatearMoneda === 'function' ? formatearMoneda(monto) : `$${monto.toFixed(2)}`;
         }
 
         return new Promise((resolve) => {

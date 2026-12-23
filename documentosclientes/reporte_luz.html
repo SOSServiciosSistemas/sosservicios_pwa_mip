@@ -445,7 +445,7 @@
     </div>
 
     <!-- Script de Carga de Datos y Manejo de Firma -->
-    <script src="../config.js?v=26"></script>
+    <script src="../config.js?v=49"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const folio = urlParams.get('folio');
@@ -816,12 +816,12 @@
 
                 // Costo del Servicio
                 const costoVal = parseFloat(o.costo_mesa) || parseFloat(o.costo) || parseFloat(o.ingresos_cobrados) || 0;
-                document.getElementById('rep-costo').innerText = `$${costoVal.toFixed(2)}`;
+                document.getElementById('rep-costo').innerText = formatearMoneda(costoVal);
                 document.getElementById('rep-costo-letra').innerText = `Importe con letra: (${numeroALetras(costoVal)})`;
 
                 // Pago Recibido en Sitio
                 const pagoRecibidoVal = parseFloat(o.ingresos_cobrados) || parseFloat(det.monto_cobrado) || 0;
-                document.getElementById('rep-pago-recibido').innerText = `$${pagoRecibidoVal.toFixed(2)}`;
+                document.getElementById('rep-pago-recibido').innerText = formatearMoneda(pagoRecibidoVal);
                 document.getElementById('rep-pago-letra').innerText = `Importe con letra: (${numeroALetras(pagoRecibidoVal)})`;
 
                 // Tipo / Forma de Pago

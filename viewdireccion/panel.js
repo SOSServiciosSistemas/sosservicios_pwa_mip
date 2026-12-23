@@ -74,7 +74,7 @@ function formatoMoneda(val, mostrarGuionSiCero = false) {
     if (mostrarGuionSiCero && Math.abs(num) < 0.005) {
         return '<span class="text-muted">-</span>';
     }
-    return '$ ' + num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return formatearMoneda(num, 2, true);
 }
 
 function escapeHTML(str) {

@@ -1400,7 +1400,7 @@ window.abrirVisorReporte = async function(idOrden) {
                 fechaAnt = 'Primer servicio';
             }
             const telCliente = o.telefono && o.telefono.length > 0 ? o.telefono[0] : '';
-            const costoFormat = o.ingresos_cobrados ? parseFloat(o.ingresos_cobrados).toFixed(0) : '0';
+            const costoFormat = o.ingresos_cobrados ? parseFloat(o.ingresos_cobrados).toLocaleString('en-US', { useGrouping: true, maximumFractionDigits: 0 }) : '0';
 
             const listaPlagas = [
                 { id: "Cucarachas", col: 1 }, { id: "Alacranes", col: 2 }, { id: "Chinches", col: 3 },
@@ -1610,7 +1610,7 @@ window.filtrarPlaneadores = function() {
     bitacorasFiltradas.forEach(b => {
         const fecha = new Date(b.fecha_jornada).toLocaleDateString('es-MX');
         const kmRecorridos = (b.km_final && b.km_inicial) ? (b.km_final - b.km_inicial) + ' km' : 'En proceso';
-        const efectivo = b.total_efectivo_entregado ? `$${parseFloat(b.total_efectivo_entregado).toFixed(2)}` : 'Pendiente';
+        const efectivo = b.total_efectivo_entregado ? formatearMoneda(b.total_efectivo_entregado) : 'Pendiente';
         
         let badgeEstatus = '';
         if (b.estatus === 'En_Ruta') badgeEstatus = '<span class="badge bg-warning text-dark"> En Ruta</span>';
@@ -1769,7 +1769,7 @@ window.cargarInventarioOficina = async function() {
                 const caducidad = item.fecha_caducidad ? new Date(item.fecha_caducidad).toLocaleDateString('es-MX') : '<span class="text-muted">N/A</span>';
                 
                 // Formato de moneda
-                const costo = parseFloat(item.costo_promedio).toFixed(2);
+                const costo = formatearMoneda(item.costo_promedio);
 
                 const nombreAMostrar = (item.ingrediente_activo && item.ingrediente_activo !== 'N/A') ? item.ingrediente_activo : item.nombre_comercial;
 
@@ -1778,7 +1778,7 @@ window.cargarInventarioOficina = async function() {
                         <td class="fw-bold text-secondary">${item.clave_producto}</td>
                         <td class="text-primary fw-bold">${nombreAMostrar}</td>
                         <td class="align-middle">${stockTexto}</td>
-                        <td class="text-success fw-bold align-middle">$${costo}</td>
+                        <td class="text-success fw-bold align-middle">${costo}</td>
                         <td class="align-middle">${caducidad}</td>
                     </tr>
                 `;
@@ -2104,7 +2104,7 @@ window.cargarCobranza = async function() {
 
         // Actualizar KPIs superiores
         const kpis = data.kpis || {};
-        const fmtDinero = (num) => `$${(parseFloat(num) || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        const fmtDinero = (num) => formatearMoneda(num);
 
         document.getElementById('kpi-urgente-monto').innerText = fmtDinero(kpis.total_urgente_monto);
         document.getElementById('kpi-urgente-conteo').innerText = `${kpis.total_urgente_conteo || 0} servicio(s) concluidos sin pago`;
@@ -2193,7 +2193,7 @@ window.renderizarTablaServiciosCobranza = function(lista) {
         return;
     }
 
-    const fmtDinero = (num) => `$${(parseFloat(num) || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const fmtDinero = (num) => formatearMoneda(num);
 
     let html = '';
     lista.forEach(s => {
@@ -2316,7 +2316,7 @@ window.renderizarTablaPagosCobranza = function(lista) {
         return;
     }
 
-    const fmtDinero = (num) => `$${(parseFloat(num) || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const fmtDinero = (num) => formatearMoneda(num);
 
     let html = '';
     lista.forEach(p => {
@@ -2376,7 +2376,7 @@ window.actualizarSelectOrdenesPago = function(servicios) {
             opt.setAttribute('data-cliente', s.nombre_cliente);
             opt.setAttribute('data-servicio', `${s.tipo_servicio} (Folio #${s.folio_display})`);
             opt.setAttribute('data-saldo', s.saldo_pendiente);
-            opt.textContent = `Folio #${s.folio_display} - ${s.nombre_cliente} | Saldo: $${s.saldo_pendiente.toFixed(2)}`;
+            opt.textContent = `Folio #${s.folio_display} - ${s.nombre_cliente} | Saldo: ${formatearMoneda(s.saldo_pendiente)}`;
             optgroupAdeudo.appendChild(opt);
         });
         select.appendChild(optgroupAdeudo);
@@ -2439,7 +2439,7 @@ document.getElementById('pago-id-orden')?.addEventListener('change', function() 
 
         document.getElementById('pago-txt-cliente').innerText = `Cliente: ${cliente}`;
         document.getElementById('pago-txt-servicio').innerText = `Servicio: ${servicio}`;
-        document.getElementById('pago-txt-saldo').innerText = `$${saldo.toFixed(2)}`;
+        document.getElementById('pago-txt-saldo').innerText = formatearMoneda(saldo);
 
         if (inputMonto && saldo > 0) {
             inputMonto.value = saldo.toFixed(2);

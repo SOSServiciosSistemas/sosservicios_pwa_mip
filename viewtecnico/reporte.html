@@ -194,8 +194,8 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../config.js?v=42"></script>
-    <script src="confirmacion_cobro.js?v=42"></script>
+    <script src="../config.js?v=49"></script>
+    <script src="confirmacion_cobro.js?v=49"></script>
 
     <script>
         let inventarioOpciones = '<option value="">Sin inventario...</option>';
@@ -481,7 +481,7 @@
                         detalleSaldoHTML = `
                             <div class="alert alert-success py-2 px-3 mb-2 text-center fw-bold">
                                 ✔ TRATAMIENTO LIQUIDADO ($0.00)<br>
-                                <span class="small fw-normal text-muted">Costo total ($${costoTotal.toFixed(2)}) pagado en visitas anteriores.</span>
+                                <span class="small fw-normal text-muted">Costo total (${formatearMoneda(costoTotal)}) pagado en visitas anteriores.</span>
                             </div>`;
                         establecerMontoCobro(0);
                         contenedorAtajos.innerHTML = `
@@ -496,22 +496,22 @@
                             <div class="p-2 border rounded bg-light mb-2">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <span>Costo Total Tratamiento:</span>
-                                    <strong>$${costoTotal.toFixed(2)}</strong>
+                                    <strong>${formatearMoneda(costoTotal)}</strong>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center text-muted">
                                     <span>Pagado en Visitas Previas:</span>
-                                    <span>$${pagadoPrevio.toFixed(2)}</span>
+                                    <span>${formatearMoneda(pagadoPrevio)}</span>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center border-top mt-1 pt-1 text-danger fw-bold">
                                     <span>Saldo Pendiente a Cobrar:</span>
-                                    <span class="fs-5">$${saldoPendiente.toFixed(2)}</span>
+                                    <span class="fs-5">${formatearMoneda(saldoPendiente)}</span>
                                 </div>
                                 ${avisoAdeudo3}
                             </div>
                         `;
                         establecerMontoCobro(0);
                         contenedorAtajos.innerHTML = `
-                            <button type="button" class="btn btn-sm btn-outline-success" onclick="establecerMontoCobro(${saldoPendiente})">Cobrar Saldo ($${saldoPendiente.toFixed(2)})</button>
+                            <button type="button" class="btn btn-sm btn-outline-success" onclick="establecerMontoCobro(${saldoPendiente})">Cobrar Saldo (${formatearMoneda(saldoPendiente)})</button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="establecerMontoCobro(0)">Sin Cobro ($0.00)</button>
                         `;
                     }
@@ -522,12 +522,12 @@
                     infoResumen.innerHTML = `
                         <div class="d-flex justify-content-between align-items-center p-2 border rounded bg-light mb-2">
                             <span>Costo del Servicio:</span>
-                            <strong class="fs-5 text-success">$${costoTotal.toFixed(2)}</strong>
+                            <strong class="fs-5 text-success">${formatearMoneda(costoTotal)}</strong>
                         </div>
                     `;
                     establecerMontoCobro(0);
                     contenedorAtajos.innerHTML = `
-                        <button type="button" class="btn btn-sm btn-outline-success" onclick="establecerMontoCobro(${costoTotal})">Monto Completo ($${costoTotal.toFixed(2)})</button>
+                        <button type="button" class="btn btn-sm btn-outline-success" onclick="establecerMontoCobro(${costoTotal})">Monto Completo (${formatearMoneda(costoTotal)})</button>
                         <button type="button" class="btn btn-sm btn-outline-secondary" onclick="establecerMontoCobro(0)">Sin Cobro ($0.00)</button>
                     `;
                 }
@@ -583,7 +583,7 @@
                         titulo: '⚠️ Autorización Requerida - Mesa de Control',
                         icono: '📞',
                         cuerpo: `
-                            <p>El cliente está pagando <strong>$${monto.toFixed(2)}</strong>, lo cual es <strong>menos del 50%</strong> del costo total del tratamiento ($${costoTotal.toFixed(2)}).</p>
+                            <p>El cliente está pagando <strong>${formatearMoneda(monto)}</strong>, lo cual es <strong>menos del 50%</strong> del costo total del tratamiento (${formatearMoneda(costoTotal)}).</p>
                             <p class="text-danger fw-bold">Por regla de cobranza, debes llamar a Mesa de Control para validar y autorizar que el cliente pague menos del 50% en el primer servicio.</p>
                             <p class="mb-0 small text-muted">¿Ya te comunicaste con Mesa de Control y autorizaron continuar?</p>
                         `,
@@ -602,8 +602,8 @@
                         icono: '⚠️',
                         cuerpo: `
                             <p>El tratamiento debe quedar liquidado en las dos primeras visitas.</p>
-                            <p>El saldo pendiente es de <strong>$${saldoPendiente.toFixed(2)}</strong> y registraste un cobro de <strong>$${monto.toFixed(2)}</strong>.<br>
-                            El cliente quedaría con un adeudo de <strong class="text-danger">$${adeudoRestante.toFixed(2)}</strong>.</p>
+                            <p>El saldo pendiente es de <strong>${formatearMoneda(saldoPendiente)}</strong> y registraste un cobro de <strong>${formatearMoneda(monto)}</strong>.<br>
+                            El cliente quedaría con un adeudo de <strong class="text-danger">${formatearMoneda(adeudoRestante)}</strong>.</p>
                             <p class="text-danger fw-bold">Ocupas contactar a Mesa de Control para confirmar si el cliente puede quedar con adeudo para visitas posteriores.</p>
                             <p class="mb-0 small text-muted">¿Mesa de Control ya confirmó y autorizó dejar este adeudo?</p>
                         `,
@@ -624,7 +624,7 @@
                             titulo: '🚨 Alerta Crítica: Adeudo en Último Servicio',
                             icono: '🛑',
                             cuerpo: `
-                                <p>Este es el <strong>último servicio (${numTrat} de ${totalTrat})</strong> del tratamiento y el cliente aún presenta un adeudo de <strong class="text-danger">$${adeudoRestante.toFixed(2)}</strong>.</p>
+                                <p>Este es el <strong>último servicio (${numTrat} de ${totalTrat})</strong> del tratamiento y el cliente aún presenta un adeudo de <strong class="text-danger">${formatearMoneda(adeudoRestante)}</strong>.</p>
                                 <p class="text-danger fw-bold">Es indispensable comunicarte de inmediato con Mesa de Control antes de concluir este servicio.</p>
                                 <p class="mb-0 small text-muted">¿Ya contactaste a Mesa de Control y autorizaron el cierre con adeudo?</p>
                             `,
@@ -637,8 +637,8 @@
                             icono: '⚠️',
                             cuerpo: `
                                 <p>Este servicio corresponde a la visita <strong>${numTrat} de ${totalTrat}</strong>. El tratamiento debió liquidarse en la 2da visita.</p>
-                                <p>Saldo pendiente: <strong>$${saldoPendiente.toFixed(2)}</strong> | Cobrado: <strong>$${monto.toFixed(2)}</strong><br>
-                                Adeudo restante: <strong class="text-danger">$${adeudoRestante.toFixed(2)}</strong>.</p>
+                                <p>Saldo pendiente: <strong>${formatearMoneda(saldoPendiente)}</strong> | Cobrado: <strong>${formatearMoneda(monto)}</strong><br>
+                                Adeudo restante: <strong class="text-danger">${formatearMoneda(adeudoRestante)}</strong>.</p>
                                 <p class="text-danger fw-bold">Contacta a Mesa de Control para reportar que este cliente continúa con adeudo.</p>
                                 <p class="mb-0 small text-muted">¿Mesa de Control está enterada y autorizó continuar?</p>
                             `,

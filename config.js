@@ -128,3 +128,17 @@ window.validarAccesoVista = async function(rolesPermitidos = []) {
         return true;
     }
 };
+
+// ============================================================================
+// 4. FORMATEO ESTÁNDAR DE MONEDA ($1,200.00)
+// ============================================================================
+window.formatearMoneda = function (monto, decimales = 2, conEspacio = false) {
+    const num = parseFloat(monto);
+    const val = isNaN(num) ? 0 : num;
+    const texto = val.toLocaleString('en-US', {
+        useGrouping: true,
+        minimumFractionDigits: decimales,
+        maximumFractionDigits: decimales
+    });
+    return (conEspacio ? '$ ' : '$') + texto;
+};

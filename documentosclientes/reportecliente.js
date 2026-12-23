@@ -257,12 +257,12 @@ async function cargarDatosReporte(id) {
             }
 
             let costoNum = parseFloat(costoMostrar) || 0;
-            document.getElementById('rep-costo').innerText = `$${costoNum.toFixed(2)}`;
+            document.getElementById('rep-costo').innerText = formatearMoneda(costoNum);
             document.getElementById('rep-costo-letra').innerText = `Importe con letra: (${numeroALetras(costoNum)} M.N.)`;
 
             // Pago Recibido en Sitio y Tipo / Forma de Pago
             const pagoRecibidoVal = parseFloat(orden.ingresos_cobrados) || parseFloat(jsonDetalles.monto_cobrado) || 0;
-            document.getElementById('rep-pago-recibido').innerText = `$${pagoRecibidoVal.toFixed(2)}`;
+            document.getElementById('rep-pago-recibido').innerText = formatearMoneda(pagoRecibidoVal);
             document.getElementById('rep-pago-letra').innerText = `Importe con letra: (${numeroALetras(pagoRecibidoVal)} M.N.)`;
 
             const tipoPagoTexto = jsonDetalles.tipo_pago || jsonDetalles.metodo_pago || (pagoRecibidoVal > 0 ? 'Efectivo' : 'Sin Cobro / Pendiente');

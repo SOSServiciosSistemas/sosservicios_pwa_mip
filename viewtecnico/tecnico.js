@@ -316,8 +316,8 @@ async function cargarPlaneador(esModoMesaControl) {
                 <tr>
                     <td>${hora}<br><span class="badge bg-secondary">${srv.id_orden}</span></td>
                     <td><strong>${srv.nombre_cliente}</strong><br><small class="text-muted">${srv.tipo_servicio}</small></td>
-                    <td>$${costo.toFixed(2)}</td>
-                    <td class="text-primary fw-bold">$${ingreso.toFixed(2)}</td>
+                    <td>${formatearMoneda(costo)}</td>
+                    <td class="text-primary fw-bold">${formatearMoneda(ingreso)}</td>
                     <td>$0.00</td>
                 </tr>`;
         });
@@ -334,20 +334,20 @@ async function cargarPlaneador(esModoMesaControl) {
                 <tr class="table-warning">
                     <td>${ext.hora}<br><span class="badge bg-warning text-dark">N/A</span></td>
                     <td>${ext.descripcion}</td>
-                    <td>$${costo.toFixed(2)}</td>
-                    <td class="text-primary fw-bold">$${ingreso.toFixed(2)}</td>
-                    <td class="text-danger fw-bold">$${gasto.toFixed(2)}</td>
+                    <td>${formatearMoneda(costo)}</td>
+                    <td class="text-primary fw-bold">${formatearMoneda(ingreso)}</td>
+                    <td class="text-danger fw-bold">${formatearMoneda(gasto)}</td>
                 </tr>`;
         });
 
         // 3. Imprime los totales matemáticos en el pie de la tabla
         document.getElementById('tabla-planeador-body').innerHTML = htmlTabla;
-        document.getElementById('tot-costo').innerText = `$${sumaCosto.toFixed(2)}`;
-        document.getElementById('tot-ingreso').innerText = `$${sumaIngreso.toFixed(2)}`;
-        document.getElementById('tot-gasto').innerText = `$${sumaGasto.toFixed(2)}`;
+        document.getElementById('tot-costo').innerText = formatearMoneda(sumaCosto);
+        document.getElementById('tot-ingreso').innerText = formatearMoneda(sumaIngreso);
+        document.getElementById('tot-gasto').innerText = formatearMoneda(sumaGasto);
 
         totalEfectivoCalculado = sumaIngreso - sumaGasto;
-        document.getElementById('gran-total-efectivo').innerText = `$${totalEfectivoCalculado.toFixed(2)}`;
+        document.getElementById('gran-total-efectivo').innerText = formatearMoneda(totalEfectivoCalculado);
 
         // 4. Configura la visualización de los paneles de firma según el usuario activo
         if (esModoMesaControl) {

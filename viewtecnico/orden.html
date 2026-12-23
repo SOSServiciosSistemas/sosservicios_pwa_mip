@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <script src="../config.js?v=24"></script>
+    <script src="../config.js?v=49"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
@@ -224,7 +224,7 @@
                                 cobranzaHTML = `
                                     <div class="border rounded p-3 bg-light text-center">
                                         <span class="badge bg-success fs-6 py-2 px-3 mb-2">✔ TRATAMIENTO LIQUIDADO</span>
-                                        <div class="text-muted small">Costo total: $${costoTotalTrat.toFixed(2)} | Pagado en visitas previas: $${pagadoPrevio.toFixed(2)}</div>
+                                        <div class="text-muted small">Costo total: ${formatearMoneda(costoTotalTrat)} | Pagado en visitas previas: ${formatearMoneda(pagadoPrevio)}</div>
                                         <h4 class="mb-0 text-success fw-bold mt-1">A COBRAR: $0.00</h4>
                                     </div>
                                 `;
@@ -238,11 +238,11 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
                                                 <div class="fw-bold text-dark">COBRO EN ESTA VISITA (${numTrat} de ${totalTrat}):</div>
-                                                <div class="text-muted small">Total tratamiento: $${costoTotalTrat.toFixed(2)} | Pagado previo: $${pagadoPrevio.toFixed(2)}</div>
+                                                <div class="text-muted small">Total tratamiento: ${formatearMoneda(costoTotalTrat)} | Pagado previo: ${formatearMoneda(pagadoPrevio)}</div>
                                             </div>
                                             <div class="text-end">
                                                 <span class="small text-muted d-block">Saldo Pendiente</span>
-                                                <h3 class="mb-0 text-danger fw-bold">$${saldoPend.toFixed(2)}</h3>
+                                                <h3 class="mb-0 text-danger fw-bold">${formatearMoneda(saldoPend)}</h3>
                                             </div>
                                         </div>
                                         ${alertaAdeudo}
@@ -254,7 +254,7 @@
                             cobranzaHTML = `
                                 <div class="d-flex justify-content-between align-items-center bg-light p-3 border rounded">
                                     <h5 class="mb-0 fw-bold">COSTO:</h5>
-                                    <h4 class="mb-0 text-success fw-bold">$${costoSimple.toFixed(2)}</h4>
+                                    <h4 class="mb-0 text-success fw-bold">${formatearMoneda(costoSimple)}</h4>
                                 </div>
                             `;
                         }
