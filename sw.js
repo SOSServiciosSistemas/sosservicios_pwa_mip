@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sos-servicios-v49';
+const CACHE_NAME = 'sos-servicios-v50';
 
 // Archivos estáticos principales que queremos que funcionen sin conexión (Offline)
 const urlsToCache = [
@@ -6,7 +6,8 @@ const urlsToCache = [
   './index.html',
   './offline.html',
   './manifest.json',
-  './config.js?v=49',
+  './config.js?v=50',
+  './estilos_vistas.css?v=50',
   './img/logo-SOS-Plagas.webp',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css'
 ];

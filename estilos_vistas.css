@@ -1,0 +1,14 @@
+/* ============================================================================
+   ESTILOS DE CONTENEDOR UNIFICADO PARA TODAS LAS VISTAS
+   Márgenes laterales la mitad de delgados que .container estándar y consistentes
+   en todas las pantallas (sin quedar pegados a los bordes).
+   ============================================================================ */
+.contenedor-vista {
+    width: 100%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(14px, 3.2vw, 54px) !important;
+    padding-right: clamp(14px, 3.2vw, 54px) !important;
+    box-sizing: border-box;
+}
