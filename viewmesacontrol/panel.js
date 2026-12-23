@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 window.cambiarVista = function(vista, evento) {
     if(evento) evento.preventDefault();
     
-    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active', 'text-warning', 'text-info', 'text-success', 'fw-bold'));
+    document.querySelectorAll('.navbar .navbar-nav .nav-link').forEach(link => link.classList.remove('active', 'text-warning', 'text-info', 'text-success', 'fw-bold'));
     if(evento) {
         evento.target.classList.add('active');
         if (vista === 'planeadores') evento.target.classList.add('text-warning', 'fw-bold');
