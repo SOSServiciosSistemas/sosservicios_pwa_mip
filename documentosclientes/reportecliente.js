@@ -275,21 +275,12 @@ async function cargarDatosReporte(id) {
             // 5. Próximo Servicio
             const elProx = document.getElementById('rep-proximo-servicio');
             if (elProx) {
-                const fechaProxVal = orden.fecha_proximo_servicio || (jsonDetalles && jsonDetalles.fecha_proxima);
+                const fechaProxVal = (jsonDetalles && jsonDetalles.fecha_proxima) || orden.fecha_proximo_servicio;
                 if (fechaProxVal) {
-                    let textoFechaProx = '';
-                    if (typeof fechaProxVal === 'string' && /^\d{4}-\d{2}-\d{2}/.test(fechaProxVal)) {
-                        const p = fechaProxVal.slice(0, 10).split('-');
-                        textoFechaProx = `${p[2]}/${p[1]}/${p[0]}`;
-                    } else {
-                        const dProx = new Date(fechaProxVal);
-                        if (!isNaN(dProx.getTime())) {
-                            textoFechaProx = `${String(dProx.getDate()).padStart(2, '0')}/${String(dProx.getMonth() + 1).padStart(2, '0')}/${dProx.getFullYear()}`;
-                        } else {
-                            textoFechaProx = fechaProxVal;
-                        }
-                    }
-                    elProx.innerText = textoFechaProx;
+                    const textoFechaProx = (typeof formatearFechaSinDomingo === 'function')
+                        ? formatearFechaSinDomingo(fechaProxVal)
+                        : '';
+                    elProx.innerText = textoFechaProx || String(fechaProxVal);
                 } else {
                     elProx.innerText = 'N/A';
                 }

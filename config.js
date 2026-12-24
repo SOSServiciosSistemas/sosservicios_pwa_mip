@@ -142,3 +142,114 @@ window.formatearMoneda = function (monto, decimales = 2, conEspacio = false) {
     });
     return (conEspacio ? '$ ' : '$') + texto;
 };
+
+// ============================================================================
+// 5. FECHA TENTATIVA PARA EL SIGUIENTE SERVICIO (SALTAR DOMINGOS A LUNES)
+// ============================================================================
+window.extraerFechaYMD = function (fechaVal) {
+    if (!fechaVal) return '';
+    if (typeof fechaVal === 'string') {
+        const trimmed = fechaVal.trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+    }
+    const d = new Date(fechaVal);
+    if (isNaN(d.getTime())) return '';
+
+    const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Mexico_City',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(d);
+
+    const year = parts.find(p => p.type === 'year')?.value;
+    const month = parts.find(p => p.type === 'month')?.value;
+    const day = parts.find(p => p.type === 'day')?.value;
+    return (year && month && day) ? `${year}-${month}-${day}` : '';
+};
+
+window.ajustarFechaSiEsDomingo = function (fechaVal) {
+    const ymd = window.extraerFechaYMD(fechaVal);
+    if (!ymd) return null;
+
+    const [y, m, d] = ymd.split('-').map(Number);
+    const fechaLocal = new Date(y, m - 1, d);
+    const fechaOriginalDisplay = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+    const esDomingo = (fechaLocal.getDay() === 0);
+
+    if (esDomingo) {
+        fechaLocal.setDate(fechaLocal.getDate() + 1);
+    }
+
+    const ay = fechaLocal.getFullYear();
+    const am = String(fechaLocal.getMonth() + 1).padStart(2, '0');
+    const ad = String(fechaLocal.getDate()).padStart(2, '0');
+
+    return {
+        fechaYMD: `${ay}-${am}-${ad}`,
+        fechaDisplay: `${ad}/${am}/${ay}`,
+        esDomingo,
+        fechaOriginalDisplay
+    };
+};
+
+window.formatearFechaSinDomingo = function (fechaVal) {
+    const info = window.ajustarFechaSiEsDomingo(fechaVal);
+    return info ? info.fechaDisplay : '';
+};
+
+window.vincularCampoFechaProximoServicio = function (inputId, avisoId, fechaMesaYMD) {
+    const input = document.getElementById(inputId);
+    const aviso = avisoId ? document.getElementById(avisoId) : null;
+    if (!input) return;
+
+    const ymdMesa = window.extraerFechaYMD(fechaMesaYMD);
+    input.dataset.fechaMesa = ymdMesa;
+    if (ymdMesa) {
+        input.value = ymdMesa;
+    }
+
+    const actualizarAviso = () => {
+        if (!aviso) return;
+        const val = (input.value || '').trim();
+        if (!val) {
+            aviso.innerHTML = '<span class="text-muted">Sin fecha tentativa asignada (opcional). Editar este campo no cambia la agenda de Mesa de Control.</span>';
+            return;
+        }
+        const info = window.ajustarFechaSiEsDomingo(val);
+        if (!info) {
+            aviso.innerHTML = '';
+            return;
+        }
+        if (info.esDomingo) {
+            aviso.innerHTML = `<span class="text-warning-emphasis fw-semibold">⚠️ ${info.fechaOriginalDisplay} es domingo: en el reporte aparecerá automáticamente el lunes <strong>${info.fechaDisplay}</strong> (no modifica Mesa de Control).</span>`;
+        } else if (ymdMesa && val !== ymdMesa) {
+            aviso.innerHTML = `<span class="text-primary fw-semibold">📅 En el reporte aparecerá <strong>${info.fechaDisplay}</strong> (fecha tentativa editada; la cita agendada en Mesa de Control sigue igual).</span>`;
+        } else {
+            aviso.innerHTML = `<span class="text-muted">📅 En el reporte aparecerá <strong>${info.fechaDisplay}</strong> (puedes editarla sin alterar la programación de Mesa de Control).</span>`;
+        }
+    };
+
+    if (!input.dataset.vinculadoFecha) {
+        input.addEventListener('input', actualizarAviso);
+        input.addEventListener('change', actualizarAviso);
+        input.dataset.vinculadoFecha = '1';
+    }
+    actualizarAviso();
+};
+
+window.obtenerFechaProximaParaGuardar = function (inputId) {
+    const input = document.getElementById(inputId);
+    if (!input) return null;
+    const val = (input.value || '').trim();
+    if (!val) return null;
+
+    const ymdMesa = (input.dataset.fechaMesa || '').trim();
+    // Si no fue modificada respecto a Mesa de Control, conservar vínculo dinámico con agenda
+    if (ymdMesa && val === ymdMesa) {
+        return null;
+    }
+
+    const info = window.ajustarFechaSiEsDomingo(val);
+    return info ? info.fechaYMD : val;
+};

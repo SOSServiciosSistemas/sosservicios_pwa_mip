@@ -445,7 +445,7 @@
     </div>
 
     <!-- Script de Carga de Datos y Manejo de Firma -->
-    <script src="../config.js?v=49"></script>
+    <script src="../config.js?v=52"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const folio = urlParams.get('folio');
@@ -840,9 +840,12 @@
                 document.getElementById('rep-num-servicio').innerText = `${o.num_tratamiento || 1} / ${o.total_tratamientos || 1}`;
 
                 // Próximo Servicio
-                if (data.proximo_servicio) {
-                    const prox = new Date(data.proximo_servicio);
-                    document.getElementById('rep-proximo-servicio').innerText = prox.toLocaleDateString('es-MX');
+                const proxServVal = (det && det.fecha_proxima) || data.proximo_servicio;
+                if (proxServVal) {
+                    const fmtProx = (typeof formatearFechaSinDomingo === 'function')
+                        ? formatearFechaSinDomingo(proxServVal)
+                        : new Date(proxServVal).toLocaleDateString('es-MX');
+                    document.getElementById('rep-proximo-servicio').innerText = fmtProx || 'Por programar';
                 } else {
                     document.getElementById('rep-proximo-servicio').innerText = 'Por programar';
                 }

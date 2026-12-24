@@ -89,6 +89,15 @@ async function cargarDatosOrden(folio) {
             // Nombre del técnico en la firma
             const nombreTecnico = localStorage.getItem('nombreUsuario') || 'Inspector Especialista';
             document.getElementById('nombre-inspector-txt').innerText = nombreTecnico;
+
+            if (ordenActual.fecha_proximo_servicio_ymd) {
+                document.getElementById('select-proxima-visita').value = 'Si';
+                document.getElementById('box-fecha-proxima').style.display = 'block';
+                document.getElementById('fecha-proxima').required = true;
+            }
+            if (typeof vincularCampoFechaProximoServicio === 'function') {
+                vincularCampoFechaProximoServicio('fecha-proxima', 'aviso-fecha-proxima', ordenActual.fecha_proximo_servicio_ymd);
+            }
         }
     } catch (error) {
         console.error("Error al cargar orden:", error);
@@ -340,7 +349,12 @@ async function guardarInspeccion(e) {
     const tiempoRequerido = document.getElementById('tiempo-requerido').value.trim();
     const tratamientoCosto = document.getElementById('tratamiento-costo').value.trim();
     const proxVisita = document.getElementById('select-proxima-visita').value;
-    const fechaProx = proxVisita === 'Si' ? document.getElementById('fecha-proxima').value : '';
+    let fechaProx = '';
+    if (proxVisita === 'Si') {
+        const valFecha = document.getElementById('fecha-proxima').value;
+        const infoFecha = (valFecha && typeof ajustarFechaSiEsDomingo === 'function') ? ajustarFechaSiEsDomingo(valFecha) : null;
+        fechaProx = infoFecha ? infoFecha.fechaYMD : valFecha;
+    }
     const montoCobrado = parseFloat(document.getElementById('monto-cobrado').value) || 0;
 
     if (typeof confirmarMontoRecibido === 'function') {

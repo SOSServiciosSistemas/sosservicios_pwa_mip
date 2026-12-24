@@ -192,6 +192,11 @@
                     <label class="form-label fw-bold text-primary small">SEGUIMIENTO / RECOMENDACIONES:</label>
                     <textarea class="form-control" id="txt-seguimiento" rows="2" placeholder="Ej. Continuar con monitoreo periódico..." required></textarea>
                 </div>
+                <div class="mt-2 pt-2 border-top">
+                    <label class="form-label fw-bold text-primary small mb-1" for="txt-fecha-proxima">📅 FECHA TENTATIVA PARA EL SIGUIENTE SERVICIO:</label>
+                    <input type="date" class="form-control fw-bold" id="txt-fecha-proxima">
+                    <div class="form-text mt-1" id="aviso-fecha-proxima"></div>
+                </div>
             </div>
 
             <!-- 5. Cobro del Servicio -->
@@ -235,8 +240,8 @@
 
     <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../config.js?v=50"></script>
-    <script src="confirmacion_cobro.js?v=50"></script>
+    <script src="../config.js?v=52"></script>
+    <script src="confirmacion_cobro.js?v=52"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const folio = urlParams.get('folio');
@@ -462,6 +467,10 @@
                 document.getElementById('txt-fecha').innerText = new Date(ordenActual.fecha_programada).toLocaleDateString('es-MX');
                 document.getElementById('txt-cliente').innerText = ordenActual.nombre_cliente;
                 document.getElementById('txt-direccion').innerText = `${ordenActual.domicilio}, ${ordenActual.colonia}, ${ordenActual.ciudad}`;
+
+                if (typeof vincularCampoFechaProximoServicio === 'function') {
+                    vincularCampoFechaProximoServicio('txt-fecha-proxima', 'aviso-fecha-proxima', ordenActual.fecha_proximo_servicio_ymd);
+                }
 
                 if (ordenActual.costo !== undefined && ordenActual.costo !== null) {
                     const c = parseFloat(ordenActual.costo) || 0;
@@ -888,7 +897,10 @@
                     productos: productosData,
                     cordones: cordonesData,
                     acciones_observaciones: document.getElementById('txt-acciones-generales').value,
-                    seguimiento: document.getElementById('txt-seguimiento').value
+                    seguimiento: document.getElementById('txt-seguimiento').value,
+                    fecha_proxima: (typeof obtenerFechaProximaParaGuardar === 'function')
+                        ? obtenerFechaProximaParaGuardar('txt-fecha-proxima')
+                        : (document.getElementById('txt-fecha-proxima')?.value || null)
                 }
             };
 

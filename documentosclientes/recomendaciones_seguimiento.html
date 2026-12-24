@@ -290,7 +290,7 @@
     </div>
 
     <!-- CONFIGURACIÓN CENTRAL DE LA APP (BASE_URL) -->
-    <script src="../config.js?v=24"></script>
+    <script src="../config.js?v=52"></script>
 
     <script>
         let folioActual = null;
@@ -458,11 +458,8 @@
                 const prox = (detalles.proxima_visita || '').toUpperCase();
                 if (prox === 'SI' || prox === 'SÍ' || detalles.fecha_proxima) {
                     let fechaProxStr = detalles.fecha_proxima || 'Programado';
-                    if (detalles.fecha_proxima && detalles.fecha_proxima.includes('-')) {
-                        const partes = detalles.fecha_proxima.split('-');
-                        if (partes.length === 3) {
-                            fechaProxStr = `${partes[2]}/${partes[1]}/${partes[0]}`;
-                        }
+                    if (detalles.fecha_proxima && typeof formatearFechaSinDomingo === 'function') {
+                        fechaProxStr = formatearFechaSinDomingo(detalles.fecha_proxima) || fechaProxStr;
                     }
                     document.getElementById('doc-proximo-servicio').textContent = fechaProxStr;
                 } else {

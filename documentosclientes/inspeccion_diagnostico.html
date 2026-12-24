@@ -352,7 +352,7 @@
     </div>
 
     <!-- SCRIPTS -->
-    <script src="../config.js?v=49"></script>
+    <script src="../config.js?v=52"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const idOrden = urlParams.get('folio');
@@ -477,13 +477,9 @@
                 }
                 let proxFechaTxt = '---';
                 if (d.fecha_proxima) {
-                    if (d.fecha_proxima.includes('-')) {
-                        const parts = d.fecha_proxima.split('-');
-                        if (parts.length === 3) proxFechaTxt = `${parts[2]}/${parts[1]}/${parts[0]}`;
-                        else proxFechaTxt = d.fecha_proxima;
-                    } else {
-                        proxFechaTxt = d.fecha_proxima;
-                    }
+                    proxFechaTxt = (typeof formatearFechaSinDomingo === 'function')
+                        ? (formatearFechaSinDomingo(d.fecha_proxima) || d.fecha_proxima)
+                        : d.fecha_proxima;
                 }
                 document.getElementById('val-fecha-proxima').innerText = proxFechaTxt;
 
